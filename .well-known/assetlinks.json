@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.cumie.app",
+    "sha256_cert_fingerprints": [
+      "9A:8F:0A:9C:74:44:A0:CB:91:7E:BF:EE:84:84:0C:36:B1:47:98:01:43:40:02:86:77:BF:0A:B5:3D:C9:05:6A"
+    ]
+  }
+}]
