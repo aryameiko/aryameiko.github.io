@@ -1,0 +1,21 @@
+{
+  "name": "cumie-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cumie untuk Android dan iOS (Capacitor)",
+  "scripts": {
+    "web": "python3 build-app.py",
+    "assets": "capacitor-assets generate --iconBackgroundColor '#0a8fb8' --iconBackgroundColorDark '#0a6f90' --splashBackgroundColor '#0a8fb8' --splashBackgroundColorDark '#063f54'",
+    "android": "npm run web && npx cap sync android",
+    "ios": "npm run web && npx cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0"
+  }
+}

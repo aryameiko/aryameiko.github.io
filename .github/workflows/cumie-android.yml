@@ -1,0 +1,60 @@
+name: Cumie Android
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-1tshcc]
+    paths:
+      - 'cumie-3d/**'
+      - 'cumie-app/**'
+      - '.github/workflows/cumie-android.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    env:
+      HAS_KS: ${{ secrets.CUMIE_KEYSTORE_B64 != '' }}
+    defaults:
+      run:
+        working-directory: cumie-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Pasang Capacitor
+        run: npm install --no-audit --no-fund
+      - name: Siapkan isi aplikasi (www)
+        run: python3 build-app.py
+      - name: Buat proyek Android
+        run: |
+          npx cap add android
+          npx capacitor-assets generate --android --iconBackgroundColor '#0a8fb8' --iconBackgroundColorDark '#0a6f90' --splashBackgroundColor '#0a8fb8' --splashBackgroundColorDark '#063f54'
+          npx cap sync android
+      - name: APK uji (debug)
+        run: cd android && ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cumie-apk-uji
+          path: cumie-app/android/app/build/outputs/apk/debug/*.apk
+      - name: AAB rilis bertanda tangan (kalau kunci sudah diisi)
+        env:
+          KS_B64: ${{ secrets.CUMIE_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.CUMIE_KEYSTORE_PASS }}
+          KEY_PASS: ${{ secrets.CUMIE_KEY_PASS }}
+        if: env.HAS_KS == 'true'
+        run: |
+          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/cumie.jks"
+          npx cap build android --keystorepath "$RUNNER_TEMP/cumie.jks" --keystorepass "$KS_PASS" --keystorealias cumie --keystorealiaspass "$KEY_PASS" --androidreleasetype AAB
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('cumie-app/android/app/build/outputs/bundle/release/*.aab') != ''
+        with:
+          name: cumie-release-aab
+          path: cumie-app/android/app/build/outputs/bundle/release/*.aab

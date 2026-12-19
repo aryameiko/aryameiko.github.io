@@ -1,0 +1,18 @@
+{
+  "appId": "com.cumie.game",
+  "appName": "Cumie",
+  "webDir": "www",
+  "backgroundColor": "#0a8fb8",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 1200, "backgroundColor": "#0a8fb8", "showSpinner": false }
+  }
+}
