@@ -62,6 +62,22 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .plist{display:grid;gap:8px;margin:8px 0}.prow{display:flex;justify-content:space-between;align-items:center;gap:8px;border:2px solid #e1ebf3;border-radius:14px;padding:6px 10px;font-size:15px}
 .ux-in{width:100%;font:16px/1 'Baloo 2',sans-serif;padding:10px 12px;border-radius:12px;border:2px solid #c9d8e4;min-height:44px;margin-top:6px}
 #ux .lhead{gap:8px}#ux h2{flex:1;text-align:center;font-size:24px}
+#result .panel{animation:rpop .5s cubic-bezier(.2,1.5,.4,1);position:relative;overflow-x:hidden;overflow-y:auto;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
+@keyframes rpop{from{transform:scale(.5) translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.rbanner{background:linear-gradient(90deg,#ff6b7f,#ff9f43);color:#fff;border-radius:18px;margin:-6px -6px 8px;padding:10px 12px 8px;box-shadow:0 5px 0 #c23c52}
+.rbanner h2{color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.2);margin:0}.rgame{font-weight:800;font-size:15px;opacity:.95}
+.rstars{display:flex;justify-content:center;gap:6px;font-size:54px;line-height:1;margin:6px 0 2px}
+.rstars span{color:#d8e2ea;transform:scale(.4);opacity:.6;transition:none}.rstars span.on{color:#ffc93c;text-shadow:0 4px 0 #c58f00;animation:rstar .45s cubic-bezier(.2,1.8,.4,1) forwards}
+.rstars span.off{animation:rstar0 .3s forwards}
+@keyframes rstar{from{transform:scale(.2) rotate(-40deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}@keyframes rstar0{to{transform:scale(.85);opacity:1}}
+.rscore b{font-size:40px;line-height:1}.rscore span{font-size:18px;font-weight:700;color:#5b7186}
+.rtags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0}.rgain{background:#fff6dc;border-radius:999px;padding:2px 14px;font-weight:800;font-size:20px;color:#b07d00}
+.rbadge{background:#7cc35a;color:#fff;border-radius:999px;padding:2px 14px;font-weight:800;font-size:18px;animation:rbad 1s ease-in-out infinite alternate}@keyframes rbad{to{transform:scale(1.08)}}
+.rbeat{background:#e9f6ff;border-radius:14px;padding:6px 10px;font-weight:700;font-size:16px;margin:6px 0}
+.rlbh{font-weight:800;margin-top:8px;font-size:17px}.rlb{text-align:left;margin:4px 0;font-size:16px}.rlb li{animation:rrow .35s both}.rlb li.me{background:#fff2f4;box-shadow:inset 0 0 0 2px #ff6b7f}
+@media (max-height:640px){#result .rstars span{font-size:34px}#result .rstars{font-size:34px}#result .rlb li{padding:3px 8px}#result .rscore{margin:0}}
+@keyframes rrow{from{transform:translateX(30px);opacity:0}}
+#rText{font-size:15px;color:#3d5468}
 #touch{display:none}
 body.touch #touch{display:block}
 #joy{position:fixed;left:0;bottom:0;width:45vw;height:55vh;z-index:3}
@@ -238,9 +254,18 @@ body.xfull #touch,body.xfull #keys{display:none!important}
 </div></div>
 
 <div class="ov" id="result" hidden><div class="panel" style="text-align:center">
-  <h2 id="rTitle">Hebat!</h2>
+  <div class="rbanner"><h2 id="rTitle">Hebat!</h2><div id="rGame" class="rgame"></div></div>
+  <div id="rRich" hidden>
+   <div class="rstars"><span>★</span><span>★</span><span>★</span></div>
+   <div class="rscore"><b id="rScore"></b> <span id="rUnit"></span></div>
+   <div class="rtags"><span id="rGain" class="rgain"></span><span id="rBadge" class="rbadge" hidden>REKOR BARU!</span></div>
+   <div id="rBeat" class="rbeat" hidden></div>
+   <div class="rlbh">Peringkat minggu ini</div><ol id="rLb" class="lb rlb"></ol>
+  </div>
   <p id="rText"></p>
   <div class="row" style="justify-content:center"><button class="btn coral" id="r1">Main lagi</button><button class="btn alt" id="r2">Jalan-jalan</button></div>
+  <div class="row" id="rRow2" style="justify-content:center" hidden><button class="btn small" id="rShare">Tantang teman</button><button class="btn alt small" id="rLbAll">Semua peringkat</button></div>
+  <div id="rShareBox" hidden><p>Salin teks ini lalu kirim ke temanmu:</p><textarea id="rShareTxt" class="ux-in" rows="3" readonly></textarea></div>
 </div></div>
 
 <script type="module">
@@ -276,7 +301,7 @@ function loadSave(d){let s=d&&d.save;if(!s){try{s=JSON.parse(localStorage.getIte
  if(!s)return;
  save=Object.assign(JSON.parse(JSON.stringify(DEF)),s);save.av=Object.assign({},DEF.av,s.av||{});save.own=s.own||{};save.best=s.best||{};save.blocks=Array.isArray(s.blocks)?s.blocks:[];save.found=s.found||{day:'',ids:[]};save.x=s.x||{}}
 function persist(){try{localStorage.setItem('cumie3d-save',JSON.stringify(save))}catch(e){}}
-function addStars(n){save.stars+=n;persist();$('stars').textContent=save.stars;if(n>0)gainXP(n)}
+function addStars(n){if(n>0&&typeof RES==='object'&&RES&&RES.n==null)RES.n=n;save.stars+=n;persist();$('stars').textContent=save.stars;if(n>0)gainXP(n)}
 const today=(()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()})();
 const wk=Math.floor((Date.now()/864e5+3)/7);const FEAT=['gunung','pantai','pasar'][wk%3];
 const mo=new Date().getMonth();const HOLI=[11,0,5,6].includes(mo);
@@ -746,7 +771,7 @@ $('bFull').addEventListener('click',()=>{try{const d=document.documentElement;if
 $('chatList').innerHTML=PHRASES.map((t,i)=>`<button class="btn alt" data-i="${i}">${t}</button>`).join('');
 $('chatList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=PHRASES[+b.dataset.i];closeOv('chat');SFX.talk();setBubble(player,t);NET.chI=+b.dataset.i;NET.chS++;misiHook('chat');
  let best=null,bd=18;for(const n of NPCS){const d=n.pos.distanceTo(player.pos);if(d<bd){bd=d;best=n}}if(best)setTimeout(()=>{setBubble(best,REPLIES[t]||'Hehe!');best.wait=2.5;best.rot=Math.atan2(player.pos.x-best.pos.x,player.pos.z-best.pos.z)},800)});
-function showResult(t,txt,l1,f1,l2,f2){$('rTitle').textContent=t;$('rText').textContent=txt;$('r1').textContent=l1;$('r2').textContent=l2;$('r1').onclick=()=>{closeOv('result');f1()};$('r2').onclick=()=>{closeOv('result');f2()};openOv('result')}
+function showResult(t,txt,l1,f1,l2,f2){$('rTitle').textContent=t;$('rText').textContent=txt;try{resRich()}catch(e){console.error(e);$('rRich').hidden=true}$('r1').textContent=l1;$('r2').textContent=l2;$('r1').onclick=()=>{closeOv('result');f1()};$('r2').onclick=()=>{closeOv('result');f2()};openOv('result')}
 const LCATS=[{k:'g',n:'Tubuh'},{k:'hair',n:'Rambut',list:HAIRS.map(n=>({n,p:0}))},{k:'hairC',n:'Warna rambut',list:HAIRC},{k:'shirt',n:'Baju',list:SHIRTS},{k:'bottom',n:'Bawahan',list:BOTTOMS},{k:'bottomC',n:'Warna bawahan',list:BCOL},{k:'hat',n:'Topi',list:HATS},{k:'acc',n:'Aksesori',list:ACCS},{k:'pet',n:'Peliharaan',list:PETS},{k:'cos',n:'Kostum Cumie',list:COS}];
 const LV=()=>LCATS.filter(c=>save.av.g==='c'?['g','cos','pet'].includes(c.k):c.k!=='cos');
 let lcat=0;const owned=(k,i,it)=>!it.p||save.own[k+':'+i];
@@ -1483,7 +1508,7 @@ const TYP={gunung:70,pantai:14,pasar:9,penjara:150,hantu:700,monster:30,pesawat:
 const better=(k,a,b)=>b==null||(LOWER.has(k)?a<b:a>b);
 function gameDone(id){if(!featReady)return;try{const m=META();m.st.g[id]=(m.st.g[id]||0)+1;misiHook('game:'+id);misiHook('game:any');
  if(m.wk!==wk){m.wk=wk;m.wb={}}const f=SCORE[id];if(f){const s=f();if(isFinite(s)&&better(id,s,m.wb[id])){m.wb[id]=s;netDirty()}}
- storyGame(id);persist();checkBadges();hudMeta()}catch(e){console.error(e)}}
+ storyGame(id);persist();checkBadges();hudMeta();RES={id,s:f?f():null,t:performance.now(),n:null,lose:(id==='hantu'&&!HM.win)||(id==='monster'&&!MS.win),nb:false};const bb=save.best[id];RES.prevBest=bb}catch(e){console.error(e)}}
 function botsFor(k){let s=hashS(k+wk);const r=()=>(s=Math.imul(s^(s>>>13),1274126177)>>>0,s/4294967296);const t=TYP[k];
  return NAMES.slice(0,7).map((n,i)=>{const f=.55+r()*1.1;let v=LOWER.has(k)?t*f:t/f;v=k==='gunung'||k==='pesawat'?+v.toFixed(1):Math.round(v);return{n:n+' (komputer)',v,bot:1}})}
 function lbRows(k){const m=META();const rows=botsFor(k);for(const p of NET.list)if(p.wk===wk&&p.wb&&isFinite(p.wb[k]))rows.push({n:nickTxt(p.nk),v:+p.wb[k],on:1});
@@ -1714,8 +1739,43 @@ updaters.push((dt,T)=>{const m=META();
   const u=player.pet.userData;if(u.hop)player.pet.position.y+=Math.abs(Math.sin(T*8))*.25*Math.min(1,sp/4);if(u.wings)u.wings.forEach((g,k)=>g.rotation.z=(k?1:-1)*Math.sin(T*18)*.6)}});
 function featStart(){featReady=true;const m=META();if(!m.ms||m.ms.d!==today)mkMissions();if(m.wk!==wk){m.wk=wk;m.wb={};m.top3=0}statueCr();spawnCrystal();petDress();hudMeta();persist()}
 startHooks.push(featStart);
+/* ---------- LAYAR HASIL, TANTANGAN, TURNAMEN ---------- */
+let RES=null;
+const WEB_URL='https://aryameiko.github.io/cumie-3d/';
+const fmtS=(id,v)=>v==null?'-':(id==='gunung'||id==='pesawat')?(+v).toFixed(1):String(Math.round(v));
+function star3(id,s,lose){if(s==null)return 2;if(lose)return 1;const t=TYP[id];if(LOWER.has(id))return s<=t*.8?3:s<=t*1.25?2:1;return s>=t*1.2?3:s>=t*.75?2:1}
+function b64e(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function b64d(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return JSON.parse(decodeURIComponent(escape(atob(s))))}
+function chParse(o){if(!o||!GKEYS.includes(o.g)||!isFinite(+o.s)||+o.s<0||+o.s>1e6||!Array.isArray(o.n))return null;const n=[o.n[0]|0,o.n[1]|0,o.n[2]|0];if(!NICK_A[n[0]]||!NICK_B[n[1]])return null;return{g:o.g,s:+o.s,n,w:(o.w|0)}}
+function chList(){const m=META();if(!Array.isArray(m.chl))m.chl=[];const now=Date.now();m.chl=m.chl.filter(c=>now-c.t<14*864e5).slice(-30);return m.chl}
+function chAdd(c){const L=chList(),k=nickTxt(c.n);const i=L.findIndex(x=>x.g===c.g&&nickTxt(x.n)===k);c.t=Date.now();if(i>=0)L[i]=c;else L.push(c);persist()}
+let chPending=null;
+try{const h=(location.hash.match(/tantang=([A-Za-z0-9_-]+)/)||[])[1];if(h)chPending=chParse(b64d(h))}catch(e){}
+function chLink(id,s){const m=META();return WEB_URL+'#tantang='+b64e({g:id,s,n:m.nick,w:wk})}
+function resRich(){const R=RES;const ok=R&&performance.now()-R.t<4000;RES=null;$('rRich').hidden=!ok;$('rRow2').hidden=!ok||R.s==null;$('rShareBox').hidden=true;$('rGame').textContent=ok?ZN[R.id]||'':'';if(!ok)return;
+ const id=R.id,s=R.s,st=star3(id,s,R.lose);[...document.querySelectorAll('.rstars span')].forEach((e,i)=>{e.className='';void e.offsetWidth;e.className=i<st?'on':'off';e.style.animationDelay=(.25+i*.22)+'s'});
+ if(st===3)setTimeout(()=>SFX.buy(),900);
+ $('rScore').textContent=s==null?'':fmtS(id,s);$('rUnit').textContent=s==null?'':UNIT[id]||'';
+ const nb=s!=null&&!R.lose&&(LOWER.has(id)||s>0)&&(R.prevBest==null||(LOWER.has(id)?s<=R.prevBest:s>=R.prevBest));$('rBadge').hidden=!nb;
+ const g=$('rGain');g.hidden=!R.n;if(R.n){let k=0;const tgt=R.n;g.textContent='+0 ★';clearInterval(resRich.iv);resRich.iv=setInterval(()=>{k=Math.min(tgt,k+Math.max(1,Math.ceil(tgt/20)));g.textContent=`+${k} ★`;if(k>=tgt)clearInterval(resRich.iv)},45)}
+ const beat=chList().filter(c=>c.g===id&&s!=null&&better(id,s,c.s)&&!better(id,c.s,s));$('rBeat').hidden=!beat.length;if(beat.length)$('rBeat').textContent=`Kamu mengalahkan tantangan ${beat.slice(0,2).map(c=>nickTxt(c.n)).join(' dan ')}!`;
+ const all=lbRows(id),mi=all.findIndex(r=>r.me);let rows=all.slice(0,5);if(mi>=5)rows=rows.concat([{gap:1},all[mi]]);
+ $('rLb').innerHTML=rows.map((r,i)=>r.gap?'<li style="list-style:none;text-align:center">...</li>':`<li class="${r.me?'me':''}" style="animation-delay:${.5+i*.08}s" value="${all.indexOf(r)+1}"><span>${esc(r.n)}${r.on?' ●':''}</span><b>${fmtS(id,r.v)} ${UNIT[id]}</b></li>`).join('');
+ $('rShare').onclick=()=>{const rank=mi+1,txt=`Aku dapat ${fmtS(id,s)} ${UNIT[id]} di ${ZN[id]}${rank?` (peringkat #${rank} minggu ini)`:''} di game Cumie! Berani kalahkan aku? ${chLink(id,s)}`;
+  const box=()=>{$('rShareBox').hidden=false;$('rShareTxt').value=txt;$('rShareTxt').select()};
+  if(navigator.share)navigator.share({title:'Tantangan Cumie',text:txt}).catch(box);else{try{navigator.clipboard.writeText(txt).then(()=>{toast('Link tantangan tersalin! Kirim ke temanmu lewat WhatsApp');box()},box)}catch(e){box()}}};
+ $('rLbAll').onclick=()=>{closeOv('result');LBK=id;openUx('peringkat')}}
+{const ol=lbRows;lbRows=function(k){const rows=ol(k);for(const c of chList())if(c.g===k)rows.push({n:nickTxt(c.n)+' (tantangan)',v:c.s,ch:1});rows.sort((a,b)=>LOWER.has(k)?a.v-b.v:b.v-a.v);return rows.slice(0,10)}}
+/* turnamen akhir pekan: Sabtu & Minggu, satu game pilihan; 3 besar dapat lencana edisi terbatas */
+const TOUR=(()=>{const d=new Date(),dw=d.getDay(),force=/turnamen/.test(location.hash);if(!(dw===6||dw===0||force))return null;const g=['pesawat','gunung','tower','penjara','matahari','dinding','menara','monster'][wk%8];return{g,wk}})();
+function tourCheck(){if(!TOUR||!featReady)return;const m=META();if(m.wb[TOUR.g]==null)return;const rows=lbRows(TOUR.g),mi=rows.findIndex(r=>r.me);if(mi>=0&&mi<3){m.tb=m.tb||{};if(!m.tb[TOUR.wk]){m.tb[TOUR.wk]=mi+1;addStars([50,30,20][mi]);persist();setTimeout(()=>{toast(`Turnamen akhir pekan: kamu juara ${mi+1}! Lencana edisi terbatas + ${[50,30,20][mi]} bintang`);SFX.win()},2500)}}}
+BADGES.push(['turnamen','Juara Turnamen','Masuk 3 besar turnamen akhir pekan',m=>!!(m.tb&&Object.keys(m.tb).length)],['penantang','Penantang','Kalahkan tantangan dari teman',m=>!!m.beatCh]);
+{const og=gameDone;gameDone=function(id){og(id);try{if(RES&&RES.s!=null&&chList().some(c=>c.g===id&&better(id,RES.s,c.s))){META().beatCh=1;checkBadges()}if(TOUR&&id===TOUR.g)tourCheck()}catch(e){}}}
+startHooks.push(()=>{if(chPending){chAdd(chPending);const c=chPending;setTimeout(()=>{toast(`${nickTxt(c.n)} menantangmu di ${ZN[c.g]}: ${fmtS(c.g,c.s)} ${UNIT[c.g]}! Kalahkan skornya!`)},3500);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+ if(TOUR)setTimeout(()=>{$('event').textContent=`Turnamen akhir pekan: ${ZN[TOUR.g]}! 3 besar dapat lencana edisi terbatas`;$('event').hidden=false;setTimeout(()=>$('event').hidden=true,8000)},9000)});
+
 netInit();
-window.__F={rebuildPlayer,get paused(){return paused},META,gameDone,openUx,renderUx,NET,netApply,rmCode,rmDecode,rmVisit,rmHome,RV,doEmo,petFeed,petPlay,storyTalk,ST,SEASON,setRideModel,vehMul,lbRows,dailyLogin,hudMeta,BADGES,get rideV(){return rideV}};
+window.__F={rebuildPlayer,get paused(){return paused},META,gameDone,openUx,renderUx,NET,netApply,rmCode,rmDecode,rmVisit,rmHome,RV,doEmo,petFeed,petPlay,storyTalk,ST,SEASON,setRideModel,vehMul,lbRows,dailyLogin,hudMeta,BADGES,get rideV(){return rideV},get RES(){return RES},TOUR,chLink,chParse,resRich};
 
 let msGun=null;
 updaters.push(()=>{const want=GM.cur===MS&&player.av,arm=player.av&&player.av.arms[1];
