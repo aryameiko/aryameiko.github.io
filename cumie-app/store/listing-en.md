@@ -11,9 +11,9 @@ Welcome to Cumie, a 3D adventure island for kids!
 Choose your character (a boy, a girl, or Cumie the brave squid) and explore a big island full of portals to exciting worlds.
 
 16 GAMES IN 12 WORLDS
-• Cloud Obby, Pearl Beach, Night Market, Island Workshop
+• Cloud Course, Pearl Beach, Night Market, Island Workshop
 • Prison Escape, Ghost Town (friendly cartoon ghosts), Monster Battle on the Moon
-• Plane Race, Piano Tiles, Jump Tower, Crate Puzzle, Sun Stage
+• Plane Race, Note Rain, Jump Tower, Crate Puzzle, Sun Stage
 • Wall Jump, Tower Builder at the Snowy Pole, and Pearl Dive Under the Sea
 
 MAKE YOUR OWN STYLE
@@ -28,7 +28,7 @@ PLAY TOGETHER SAFELY
 • Names are made automatically and chat uses ready-made phrases only
 
 SOMETHING NEW EVERY DAY
-• Daily missions, login rewards, a free season pass every month
+• Daily missions, login rewards, a free Season Card every month
 • Seasonal events
 • Cumie's adventure story: bring back the 6 crystals
 
