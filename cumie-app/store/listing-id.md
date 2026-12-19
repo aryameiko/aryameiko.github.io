@@ -1,0 +1,42 @@
+# Cumie — teks toko aplikasi (Bahasa Indonesia)
+
+**Nama aplikasi (maks. 30):** Cumie: Pulau Petualangan 3D
+
+**Deskripsi singkat (maks. 80):** Jelajahi pulau 3D, main 16 game seru, dan bangun duniamu bareng teman!
+
+**Deskripsi lengkap:**
+
+Selamat datang di Cumie, pulau petualangan 3D untuk anak!
+
+Pilih karaktermu (anak laki-laki, anak perempuan, atau Cumie si cumi pemberani), lalu jelajahi pulau besar penuh portal menuju dunia-dunia seru.
+
+16 GAME DI 12 DUNIA
+• Obby Awan, Pantai Mutiara, Pasar Malam, Bengkel Pulau
+• Kabur dari Penjara, Kota Hantu (hantu kartun yang lucu), Lawan Monster di Bulan
+• Balap Pesawat, Ubin Piano, Menara Lompat, Puzzle Peti, Panggung Matahari
+• Lompat Dinding, Bangun Menara di Kutub Salju, dan Selam Mutiara di Bawah Laut
+
+BUAT GAYAMU SENDIRI
+• Kostum, rambut, topi, aksesori, peliharaan, dan kendaraan
+• Mesin kapsul dan toko yang memakai bintang dari bermain (tanpa uang sungguhan)
+• Rumah Impian yang bisa kamu hias
+
+MAIN BARENG DENGAN AMAN
+• Ajak teman lewat kode atau link undangan
+• Kampung Cumie: rumah teman berdiri di sebelah rumahmu
+• Tanding bareng, papan peringkat, dan klub dengan markas sendiri
+• Nama dibuat otomatis dan obrolan hanya memakai kalimat siap pakai
+
+SETIAP HARI ADA YANG BARU
+• Misi harian, hadiah login, season pass gratis setiap bulan
+• Event musiman: Lebaran, 17 Agustus, Natal, Tahun Baru
+• Cerita petualangan Cumie mengumpulkan 6 kristal
+
+UNTUK ORANG TUA
+• Gratis, tanpa iklan, tanpa pembelian dalam aplikasi
+• Mode Orang Tua: batas waktu main harian dan laporan 7 hari
+• Tersedia dalam Bahasa Indonesia dan Bahasa Inggris
+
+**Kategori:** Game > Petualangan (Play: Families / "Dirancang untuk keluarga"), usia target 6–8 dan 9–12
+**Rating konten:** isi kuesioner IARC; jawaban: kekerasan kartun ringan (pistol air mainan, hantu kartun), interaksi pengguna terbatas (frasa siap pakai), tanpa pembelian, tanpa iklan.
+**Kebijakan privasi:** https://aryameiko.github.io/cumie-3d/privacy.html
