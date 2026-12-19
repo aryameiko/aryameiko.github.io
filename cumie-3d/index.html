@@ -74,6 +74,12 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .rtags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0}.rgain{background:#fff6dc;border-radius:999px;padding:2px 14px;font-weight:800;font-size:20px;color:#b07d00}
 .rbadge{background:#7cc35a;color:#fff;border-radius:999px;padding:2px 14px;font-weight:800;font-size:18px;animation:rbad 1s ease-in-out infinite alternate}@keyframes rbad{to{transform:scale(1.08)}}
 .rbeat{background:#e9f6ff;border-radius:14px;padding:6px 10px;font-weight:700;font-size:16px;margin:6px 0}
+#podium{z-index:70}
+.mban{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:#16324a;color:#fff;font-weight:800;padding:6px 14px;border-radius:14px;z-index:30;pointer-events:none;font-size:15px;max-width:90vw;text-align:center}
+.minv{position:fixed;top:100px;left:50%;transform:translateX(-50%);background:#fff;border-radius:18px;padding:10px 14px;z-index:40;box-shadow:0 6px 0 #c9d8e4,0 10px 30px rgba(0,0,0,.25);text-align:center;max-width:92vw;animation:rpop .4s}.minv p{margin:0 0 6px;font-weight:800}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:10px 0}.pst{width:30%;max-width:120px;text-align:center}.pst .pn{font-weight:800;font-size:14px;line-height:1.1;min-height:32px}.pst .pv{font-size:13px;color:#4a6378}.pst .pb{color:#fff;font-weight:800;font-size:28px;border-radius:12px 12px 0 0;margin-top:4px}
+.pst.p1 .pb{background:#ffc93c;height:96px;line-height:96px}.pst.p2 .pb{background:#b9c7d3;height:70px;line-height:70px}.pst.p3 .pb{background:#e0a868;height:52px;line-height:52px}
+.fbbox{border:2px dashed #c9d8e4;border-radius:14px;padding:6px 10px;margin:6px 0}.fcode{font-size:22px;letter-spacing:3px;color:#ff6b7f}.lbm{margin-bottom:4px}
 .rlbh{font-weight:800;margin-top:8px;font-size:17px}.rlb{text-align:left;margin:4px 0;font-size:16px}.rlb li{animation:rrow .35s both}.rlb li.me{background:#fff2f4;box-shadow:inset 0 0 0 2px #ff6b7f}
 @media (max-height:640px){#result .rstars span{font-size:34px}#result .rstars{font-size:34px}#result .rlb li{padding:3px 8px}#result .rscore{margin:0}}
 @keyframes rrow{from{transform:translateX(30px);opacity:0}}
@@ -248,6 +254,9 @@ body.xfull #touch,body.xfull #keys{display:none!important}
   <div class="row" style="justify-content:center"><button class="btn alt" data-close="lagu">Batal</button></div>
 </div></div>
 
+<div id="mBan" class="mban" hidden></div>
+<div id="mInv" class="minv" hidden><p id="mInvT"></p><div class="row"><button class="btn small" id="mInvY">Ikut!</button><button class="btn alt small" id="mInvN">Nanti saja</button></div></div>
+<div class="ov" id="podium" hidden><div class="panel"><div class="rbanner"><h2 id="podT">Podium</h2></div><div id="podB"></div><div class="row"><button class="btn" id="podX">Oke!</button></div></div></div>
 <div class="ov" id="ux" hidden><div class="panel">
   <div class="lhead"><button class="btn alt small" id="uxBack" data-a="back">Kembali</button><h2 id="uxT">Menu</h2><button class="btn small" data-close="ux">Tutup</button></div>
   <div id="uxB"></div>
@@ -268,6 +277,7 @@ body.xfull #touch,body.xfull #keys{display:none!important}
   <div id="rShareBox" hidden><p>Salin teks ini lalu kirim ke temanmu:</p><textarea id="rShareTxt" class="ux-in" rows="3" readonly></textarea></div>
 </div></div>
 
+<script>window.CUMIE_FB={config:{apiKey:"AIzaSyDyrItkHzz8QSdig4Q818YpFY_lWRvtT5k",authDomain:"aryameiko.github.io",projectId:"meiko-33002",storageBucket:"meiko-33002.firebasestorage.app",messagingSenderId:"130685004974",appId:"1:130685004974:web:a8eec9e5bb5fcb2a43d13f"},databaseURL:"https://meiko-33002-default-rtdb.asia-southeast1.firebasedatabase.app",appCheckSiteKey:"6LexCjEuAAAAAJKsomsCNVRZ3X-si1wLWM3EPB19",dir:"./fb/"};</script>
 <script type="module">
 import * as THREE from './three.module.js';
 await Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,1500))]);
@@ -440,7 +450,7 @@ const GEO={leg:new THREE.CapsuleGeometry(.15,.42,4,8),shoe:new THREE.CapsuleGeom
  face:new THREE.SphereGeometry(.465,24,16,Math.PI/4,Math.PI/2,Math.PI/4,Math.PI/2),skirt:new THREE.CylinderGeometry(.3,.5,.46,16,1,true)};
 /* ================= KARAKTER CUMIE ================= */
 const CU={cream:'#fbeee0',shade:'#f3dcc6',org:'#ff8a2a',olive:'#6f7a3a',olive2:'#55602c',gold:'#f2b632',brown:'#7a4a28'};
-const COS=[{n:'Syal petualang',p:0},{n:'Ilmuwan',p:20},{n:'Jenderal',p:30},{n:'Penjelajah',p:25},{n:'Pasukan Air',p:25},{n:'Peluncur Tinta',p:35}];
+const COS=[{n:'Syal petualang',p:0},{n:'Ilmuwan',p:20},{n:'Jenderal',p:30},{n:'Penjelajah',p:25},{n:'Pasukan Air',p:25},{n:'Peluncur Tinta',p:35},{n:'Duta Cumie',p:1,inv:3}];
 let cuFaceT=null;
 function cuFace(){if(cuFaceT)return cuFaceT;const[c,g]=cvs(256,256);
  for(const s of [-1,1]){const x=128+s*48,y=128;
@@ -496,6 +506,9 @@ function makeCumie(cos=0,opt={}){const G=new THREE.Group(),cr=TM(CU.cream),og=TM
  if(cos===5){H.add(gog(.55,.58,'#ffb04a',true).rotateX(-.3));[-1,1].forEach(s=>{H.add(mesh(new THREE.CylinderGeometry(.2,.2,.14,14),ol,.62*s,.12,0).rotateZ(Math.PI/2))});const hb=mesh(new THREE.TorusGeometry(.64,.04,6,20,Math.PI),bk,0,.12,-.05);H.add(hb);
   G.add(mesh(new THREE.CylinderGeometry(.52,.56,.42,18),TM('#8a7a4a'),0,.68,0));const tk=new THREE.Group();tk.position.set(0,.9,-.55);[-.18,.18].forEach(x=>tk.add(mesh(new THREE.CylinderGeometry(.15,.15,.45,12),TM('#7a52c7'),x,0,0)));G.add(tk);
   const ln=new THREE.Group();ln.position.set(-.1,-.38,.35);ln.add(mesh(new THREE.CylinderGeometry(.18,.18,.7,14),ol,0,0,0).rotateX(Math.PI/2));for(let i=0;i<4;i++){const a=i/4*Math.PI*2;ln.add(mesh(new THREE.CylinderGeometry(.06,.06,.3,8),TM(CU.org),Math.cos(a)*.1,Math.sin(a)*.1,.45).rotateX(Math.PI/2))}ln.add(mesh(new THREE.TorusGeometry(.18,.04,6,16),TM(CU.org),0,0,.2));arms[1].add(ln);ln.userData.spin=1}
+ if(cos===6){const gd=TM('#ffc93c'),rb=TM('#e8453c'),pu=TM('#7a52c7');const cr=new THREE.Group();cr.position.set(0,.66,0);cr.add(mesh(new THREE.CylinderGeometry(.42,.46,.22,16,1,true),gd,0,.08,0));for(let i=0;i<6;i++){const a=i/6*Math.PI*2;cr.add(mesh(new THREE.ConeGeometry(.09,.26,5),gd,Math.cos(a)*.42,.3,Math.sin(a)*.42));cr.add(mesh(new THREE.SphereGeometry(.05,8,6),i%2?rb:pu,Math.cos(a)*.45,.1,Math.sin(a)*.45))}H.add(cr);
+  const cape=mesh(new THREE.CylinderGeometry(.5,.85,1.25,18,1,true,Math.PI*.55,Math.PI*.9),rb,0,.35,-.05);cape.material.side=THREE.DoubleSide;G.add(cape);G.add(mesh(new THREE.TorusGeometry(.5,.07,6,22),TM('#ffffff'),0,.95,0).rotateX(Math.PI/2));
+  const sash=mesh(new THREE.BoxGeometry(.16,1.05,.06),pu,0,.62,.5);sash.rotation.z=.75;G.add(sash);const md=mesh(new THREE.CylinderGeometry(.12,.12,.04,14),gd,.12,.6,.55);md.rotation.x=Math.PI/2;G.add(md)}
  if(opt.flag){const f=new THREE.Group();f.position.set(0,-.36,0);f.add(mesh(new THREE.CylinderGeometry(.025,.025,1.1,5),TM('#8a6a2a'),0,.4,0));const fl=mesh(new THREE.BoxGeometry(.03,.32,.48),og,0,.8,.24);f.add(fl);arms[1].add(f);arms[1].rotation.x=-.4}
  G.traverse(o=>{if(o.isMesh)o.castShadow=true});G.userData.tents=tents;
  return{G,legs,arms,head:H,cumie:true,tents}}
@@ -778,11 +791,11 @@ let lcat=0;const owned=(k,i,it)=>!it.p||save.own[k+':'+i];
 function renderLemari(){$('lstars').textContent=save.stars;$('ltabs').innerHTML=LV().map((c,i)=>`<button class="${i===lcat?'on':''}" data-i="${i}">${c.n}</button>`).join('');const c=LV()[lcat]||LV()[0];
  if(c.k==='g'){$('litems').innerHTML=[['l','Laki-laki'],['p','Perempuan'],['c','Cumie']].map(([g,n])=>`<button class="it ${save.av.g===g?'on':''}" data-g="${g}">${n}</button>`).join('')+SKINS.map((s,i)=>`<button class="it ${save.av.skin===i?'on':''}" data-skin="${i}"><span class="sw" style="background:${s}"></span>Kulit ${i+1}</button>`).join('');return}
  const hij=c.k==='hairC'&&save.av.hair===7;
- $('litems').innerHTML=c.list.map((it,i)=>{const own=owned(c.k,i,it),on=save.av[c.k]===i;if(it.ev&&!own&&!evActive(it))return `<button class="it" data-i="${i}" disabled style="opacity:.5"><span>${it.n}</span><span class="pr">Edisi terbatas</span></button>`;const col=hij?HIJABC[i%HIJABC.length]:(it.pat?null:it.c);const sw=col?`<span class="sw" style="background:${col}"></span>`:'';return `<button class="it ${on?'on':''}" data-i="${i}">${sw}<span>${hij?'Kerudung '+(i+1):it.n}</span><span class="pr">${on?'Dipakai':own?'Pakai':(it.ev?'Event ★ ':'★ ')+it.p}</span></button>`}).join('')}
+ $('litems').innerHTML=c.list.map((it,i)=>{const own=owned(c.k,i,it),on=save.av[c.k]===i;if(it.ev&&!own&&!evActive(it))return `<button class="it" data-i="${i}" disabled style="opacity:.5"><span>${it.n}</span><span class="pr">Edisi terbatas</span></button>`;if(it.inv&&!own&&(META().invN|0)<it.inv)return `<button class="it" data-i="${i}" disabled style="opacity:.55"><span>${it.n}</span><span class="pr">Ajak ${it.inv} teman</span></button>`;const col=hij?HIJABC[i%HIJABC.length]:(it.pat?null:it.c);const sw=col?`<span class="sw" style="background:${col}"></span>`:'';return `<button class="it ${on?'on':''}" data-i="${i}">${sw}<span>${hij?'Kerudung '+(i+1):it.n}</span><span class="pr">${on?'Dipakai':own?'Pakai':(it.ev?'Event ★ ':'★ ')+it.p}</span></button>`}).join('')}
 $('ltabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){lcat=+b.dataset.i;renderLemari()}});
 $('litems').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=LV()[lcat]||LV()[0];
  if(b.dataset.g)save.av.g=b.dataset.g;else if(b.dataset.skin)save.av.skin=+b.dataset.skin;else{const i=+b.dataset.i,it=c.list[i];
-  if(!owned(c.k,i,it)){if(it.ev&&!evActive(it))return;if(save.stars<it.p){b.querySelector('.pr').textContent='Kurang ★ '+(it.p-save.stars);SFX.hurt();return}save.stars-=it.p;save.own[c.k+':'+i]=true;SFX.buy();checkBadges()}else SFX.pick();save.av[c.k]=i}
+  if(!owned(c.k,i,it)&&it.inv){if((META().invN|0)<it.inv)return;save.own[c.k+':'+i]=true;SFX.buy()}else if(!owned(c.k,i,it)){if(it.ev&&!evActive(it))return;if(save.stars<it.p){b.querySelector('.pr').textContent='Kurang ★ '+(it.p-save.stars);SFX.hurt();return}save.stars-=it.p;save.own[c.k+':'+i]=true;SFX.buy();checkBadges()}else SFX.pick();save.av[c.k]=i}
  persist();$('stars').textContent=save.stars;rebuildPlayer();renderLemari()});
 function openLemari(){lcat=0;renderLemari();openOv('lemari')}
 document.querySelectorAll('#creator [data-g]').forEach(b=>b.addEventListener('click',()=>{const g=b.dataset.g;Object.assign(save.av,g==='c'?{g,cos:0}:g==='l'?{g,hair:0,bottom:0,shirt:1,bottomC:0}:{g,hair:3,bottom:2,shirt:6,bottomC:3});save.made=true;persist();rebuildPlayer();closeOv('creator');openLemari();lcat=g==='c'?LV().findIndex(c=>c.k==='cos'):1;renderLemari()}));
@@ -1774,7 +1787,148 @@ BADGES.push(['turnamen','Juara Turnamen','Masuk 3 besar turnamen akhir pekan',m=
 startHooks.push(()=>{if(chPending){chAdd(chPending);const c=chPending;setTimeout(()=>{toast(`${nickTxt(c.n)} menantangmu di ${ZN[c.g]}: ${fmtS(c.g,c.s)} ${UNIT[c.g]}! Kalahkan skornya!`)},3500);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
  if(TOUR)setTimeout(()=>{$('event').textContent=`Turnamen akhir pekan: ${ZN[TOUR.g]}! 3 besar dapat lencana edisi terbatas`;$('event').hidden=false;setTimeout(()=>$('event').hidden=true,8000)},9000)});
 
-netInit();
+/* ---------- ONLINE FIREBASE (versi web): teman, undangan, kampung, tanding, peringkat online ---------- */
+const FBX={on:false,uid:null,room:null,P:null,R:null,friends:{},prof:new Map(),profU:new Map(),votes:{},vMine:null,match:null,mres:{},inv:0,glb:{},glbK:'',kp:[]};
+const FCA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const okCode=c=>typeof c==='string'&&/^[A-HJ-NP-Z2-9]{6}$/.test(c);
+const okUid=u=>typeof u==='string'&&/^[A-Za-z0-9_-]{6,64}$/.test(u);
+function fbM(){const m=META();if(!m.fb||typeof m.fb!=='object')m.fb={};const f=m.fb;if(!f.blk||typeof f.blk!=='object')f.blk={};return f}
+const fbJoin0=(()=>{const h=location.hash.match(/main=([A-Za-z0-9]{6})/);return h?h[1].toUpperCase():null})();
+const MGAMES=[['pesawat','Balap Pesawat'],['gunung','Obby Awan'],['tower','Menara Lompat'],['penjara','Kabur dari Penjara'],['monster','Lawan Monster (kerja sama)']];
+const MSTART={pesawat:()=>PL.begin(),tower:()=>TW.begin(),penjara:()=>PJ.begin(),monster:()=>MS.begin(),
+ gunung:()=>{stopAll();teleport({x:OB.c.x+40,z:OB.c.z+2,rot:Math.PI},'Lari ke puncak awan! Waktu mulai saat kamu naik awan pertama.')}};
+const REPS=['Nama atau gaya tidak sopan','Mengganggu saat main','Lainnya'];
+function fbInvLink(){return WEB_URL+'#main='+(FBX.room||fbM().fc||'')}
+async function netInitFB(){const C=window.CUMIE_FB;if(!C||!C.databaseURL||FBX.on)return;
+ try{const D=C.dir||'./fb/';const[A,U,R,K]=await Promise.all(['firebase-app.js','firebase-auth.js','firebase-database.js','firebase-app-check.js'].map(f=>import(D+f)));
+  const app=A.initializeApp(C.config);
+  if(C.appCheckSiteKey&&!C.emu)try{K.initializeAppCheck(app,{provider:new K.ReCaptchaEnterpriseProvider(C.appCheckSiteKey),isTokenAutoRefreshEnabled:true})}catch(e){}
+  const auth=U.getAuth(app);if(C.emu)U.connectAuthEmulator(auth,'http://'+C.emu.auth,{disableWarnings:true});
+  const db=R.getDatabase(app,C.databaseURL);if(C.emu)R.connectDatabaseEmulator(db,C.emu.host,C.emu.port);
+  const uid=await new Promise((res,rej)=>{const un=U.onAuthStateChanged(auth,u=>{if(u){un();res(u.uid)}else U.signInAnonymously(auth).catch(rej)})});
+  FBX.R=R;FBX.db=db;FBX.uid=uid;NET.uid=uid;FBX.P=p=>R.ref(db,'cumie/'+p);FBX.on=true;
+  await fbEnsureCode();const f=fbM();
+  let room=f.room&&okCode(f.room)?f.room:f.fc;
+  if(fbJoin0&&okCode(fbJoin0)&&fbJoin0!==f.fc){const host=await fbLookup(fbJoin0);if(host){room=fbJoin0;await fbAddFriend(host,true);toast('Kamu masuk ke dunia temanmu! Kalian sekarang berteman.')}else toast('Kode undangan tidak ditemukan')}
+  if(fbJoin0)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  NET.db=fbDbAdapter();NET.db.collection('players').onSnapshot(netList,()=>{});
+  R.onValue(FBX.P('fr/'+uid),s=>{const v=s.val()||{};FBX.friends={};for(const k in v)if(okUid(k)&&!f.blk[k])FBX.friends[k]=1;fbProfSync()});
+  R.onValue(FBX.P('inv/'+uid),s=>{const v=s.val()||{};FBX.inv=Object.keys(v).filter(okUid).length;const m=META();if(FBX.inv>(m.invN|0)){m.invN=FBX.inv;persist();checkBadges();if(FBX.inv>=3&&!m.invGift){m.invGift=1;persist();setTimeout(()=>{toast('Hore! 3 teman sudah bergabung lewat undanganmu. Kostum Duta Cumie terbuka di Lemari!');SFX.win()},1200)}}});
+  await fbGo(room,true);netDirty();NET.lastW=0;netSave();hudMeta()
+ }catch(e){console.warn('online',e&&e.message);FBX.on=false}}
+async function fbEnsureCode(){const f=fbM();if(okCode(f.fc)){const s=await FBX.R.get(FBX.P('fc/'+f.fc)).catch(()=>null);if(s&&s.val()===FBX.uid)return;if(s&&!s.exists())try{await FBX.R.set(FBX.P('fc/'+f.fc),FBX.uid);return}catch(e){}}
+ for(let i=0;i<8;i++){let c='';for(let j=0;j<6;j++)c+=FCA[Math.floor(Math.random()*FCA.length)];try{await FBX.R.set(FBX.P('fc/'+c),FBX.uid);f.fc=c;persist();return}catch(e){}}}
+async function fbLookup(code){if(!okCode(code))return null;try{const s=await FBX.R.get(FBX.P('fc/'+code));const v=s.val();return okUid(v)?v:null}catch(e){return null}}
+async function fbAddFriend(fu,viaInv){if(!okUid(fu)||fu===FBX.uid)return false;const R=FBX.R,P=FBX.P,t=Date.now();
+ try{await R.set(P('fr/'+FBX.uid+'/'+fu),t);await R.set(P('fr/'+fu+'/'+FBX.uid),t).catch(()=>{});if(viaInv){const m=META();if(!m.fb.invd){await R.set(P('inv/'+fu+'/'+FBX.uid),t).catch(()=>{});m.fb.invd=fu;persist()}}return true}catch(e){return false}}
+function fbDbAdapter(){return{collection:()=>({onSnapshot:(fn)=>{FBX.listFn=fn;fbEmit()}}),doc:()=>({set:(o)=>{const m=META();return FBX.R.set(FBX.P('p/'+FBX.uid),{...o,fc:fbM().fc||'',dy:m.dd&&m.dd.d===today?today:'',db:m.dd&&m.dd.d===today?m.dd.b:{},t:Date.now()})}})}}
+function fbEmit(){if(!FBX.listFn)return;const docs=[];for(const[id,o]of FBX.prof)if(o)docs.push({id,data:()=>o});FBX.listFn({docs})}
+function fbProfSync(){const want=new Set(Object.keys(FBX.friends));for(const e of NET.ents.keys())want.add(e);for(const k of Object.keys(FBX.mres||{}))want.add(k);
+ for(const u of want)if(!FBX.profU.has(u)&&FBX.profU.size<60&&okUid(u)&&u!==FBX.uid){FBX.profU.set(u,FBX.R.onValue(FBX.P('p/'+u),s=>{const v=s.val();FBX.prof.set(u,v&&typeof v==='object'?v:null);fbEmit();kpRefresh()},()=>{}))}
+ for(const[u,off]of FBX.profU)if(!want.has(u)){off();FBX.profU.delete(u);FBX.prof.delete(u)}fbEmit();kpRefresh()}
+async function fbGo(code,first){if(!okCode(code))return;const R=FBX.R,P=FBX.P;if(FBX.roomObj)FBX.roomObj.leave();for(const k of [...NET.ents.keys()])netDrop(k);
+ FBX.room=code;const f=fbM();f.room=code;persist();FBX.roomObj=fbRoom(code);NET.room=FBX.roomObj;NET.on=true;
+ NET.room.onPeers(ch=>{for(const p of ch.left)netDrop(p.peer);for(const p of [...ch.joined,...ch.updated])try{netApply(p)}catch(e){}if(ch.joined.length||ch.left.length){fbProfSync();hudMeta()}});netPresence(true);
+ if(FBX.offV)FBX.offV();FBX.offV=R.onValue(P('vote/w'+wk+'/'+code),s=>{const v=s.val()||{};FBX.votes={};FBX.vMine=null;for(const k in v)if(okUid(k)&&okUid(v[k])){FBX.votes[v[k]]=(FBX.votes[v[k]]||0)+1;if(k===FBX.uid)FBX.vMine=v[k]}kpRefresh();kpWinCheck()});
+ if(FBX.offM)FBX.offM();FBX.offM=R.onValue(P('rc/'+code),s=>{try{fbMatchSnap(s.val()||{})}catch(e){console.error(e)}});
+ if(!first)toast(code===f.fc?'Kamu kembali ke duniamu sendiri':'Kamu pindah ke dunia teman!');hudMeta()}
+function fbRoom(code){const R=FBX.R,ref=FBX.P('rm/'+code),me=FBX.P('rm/'+code+'/'+FBX.uid);R.onDisconnect(me).remove();
+ const seen=new Map();let cb=null,last=0,lastK='',hb=0;const offs=[];
+ const blk=k=>k===FBX.uid||fbM().blk[k];const pr=s=>({peer:s.key,kind:'viewer',presence:s.val()});
+ const fresh=v=>v&&typeof v==='object'&&Math.abs(Date.now()-(+v.t||0))<120000;
+ offs.push(R.onChildAdded(ref,s=>{if(blk(s.key)||!fresh(s.val())||seen.size>=24)return;seen.set(s.key,Date.now());cb&&cb({joined:[pr(s)],left:[],updated:[]})}));
+ offs.push(R.onChildChanged(ref,s=>{if(blk(s.key))return;const had=seen.has(s.key);if(!had&&seen.size>=24)return;seen.set(s.key,Date.now());cb&&cb({joined:had?[]:[pr(s)],left:[],updated:had?[pr(s)]:[]})}));
+ offs.push(R.onChildRemoved(ref,s=>{if(seen.delete(s.key))cb&&cb({joined:[],left:[{peer:s.key}],updated:[]})}));
+ const iv=setInterval(()=>{const n=Date.now();for(const[k,t]of seen)if(n-t>65000||fbM().blk[k]){seen.delete(k);cb&&cb({joined:[],left:[{peer:k}],updated:[]})}},5000);
+ return{presence(o){const n=performance.now();const k=JSON.stringify({...o,av:undefined});if(n-last<220||(k===lastK&&n-hb<20000&&!o.av))return Promise.resolve();last=n;lastK=k;hb=n;
+   const d={...o,t:R.serverTimestamp()};if(Array.isArray(o.p)){d.x=o.p[0];d.z=o.p[2]}if(o.av===undefined)delete d.av;return R.update(me,d)},
+  onPeers(f){cb=f},leave(){offs.forEach(f=>f());clearInterval(iv);R.remove(me).catch(()=>{});R.onDisconnect(me).cancel()},get size(){return seen.size}}}
+/* --- tanding real-time --- */
+function fbMatchStart(g){if(!FBX.on||!MSTART[g])return;const n=Date.now();const st={g,h:FBX.uid,t:n,go:n+9000,n:Math.floor(Math.random()*1e9)};
+ FBX.R.set(FBX.P('rc/'+FBX.room+'/st'),st).then(()=>fbMatchJoin()).catch(()=>toast('Tanding lain sedang berjalan, tunggu sebentar ya'))}
+function fbMatchJoin(tr){const M=FBX.match;if(!M){if((tr|0)<10)setTimeout(()=>fbMatchJoin((tr|0)+1),300);return}if(M.joinW)return;M.joinW=true;M.joined=true;FBX.R.set(FBX.P('rc/'+FBX.room+'/pl/'+FBX.uid),{n:M.n,nk:META().nick,t:Date.now()}).catch(()=>{});$('mInv').hidden=true;mBanner()}
+function fbMatchSnap(v){const st=v.st;if(!st||typeof st!=='object'||!MSTART[st.g]||!isFinite(+st.go)||Date.now()-st.go>300000){if(FBX.match&&!FBX.match.done)FBX.match=null;$('mInv').hidden=true;mBanner();return}
+ let M=FBX.match;if(!M||M.n!==st.n){M=FBX.match={g:st.g,n:st.n,go:+st.go,h:st.h,joined:false,started:false,done:false,res:{},pl:{}};
+  if(st.h!==FBX.uid&&Date.now()<M.go){const host=nickTxt((FBX.prof.get(st.h)||{}).nk)||'Temanmu';$('mInvT').textContent=`${host==='Teman'?'Temanmu':host} mengajak tanding ${MGN(st.g)}! Ikut?`;$('mInv').hidden=false;SFX.pick()}}
+ const pl=v.pl&&typeof v.pl==='object'?v.pl:{};M.pl={};M.res={};for(const k in pl){const o=pl[k];if(!okUid(k)||!o||o.n!==M.n||fbM().blk[k])continue;M.pl[k]=o;if(isFinite(+o.s))M.res[k]={s:+o.s,nk:o.nk}}
+ FBX.mres=M.pl;fbProfSync();mBanner();if(!$('podium').hidden)podRender()}
+const MGN=g=>(MGAMES.find(x=>x[0]===g)||[0,g])[1];
+function mBanner(){const M=FBX.match,el=$('mBan');if(!M||!M.joined||M.done){el.hidden=true;return}el.hidden=false;const n=Object.keys(M.pl).length;
+ const left=Math.ceil((M.go-Date.now())/1000);el.textContent=left>0?`Tanding ${MGN(M.g)} mulai dalam ${left}… (${n} pemain)`:`Tanding ${MGN(M.g)}! ${Object.keys(M.res).length}/${n} selesai`}
+updaters.push(()=>{const M=FBX.match;if(!M)return;if(!M.joined){if(Date.now()>M.go&&!$('mInv').hidden)$('mInv').hidden=true;return}if(frameN%15===0)mBanner();if(!M.started&&Date.now()>=M.go&&Date.now()-M.go<20000&&$('title').hidden&&$('creator').hidden&&$('lemari').hidden){M.started=true;for(const k of ['ux','chat','podium','result','codes','lagu','help'])if(!$(k).hidden)closeOv(k);try{MSTART[M.g]()}catch(e){console.error(e)}SFX.win()}
+ if(M.started&&!M.done&&Date.now()-M.go>600000){M.done=true;mBanner()}});
+function fbMatchDone(id,s){const M=FBX.match;if(!M||!M.joined||!M.started||M.done||id!==M.g||s==null)return;M.done=true;M.myS=s;
+ FBX.R.update(FBX.P('rc/'+FBX.room+'/pl/'+FBX.uid),{n:M.n,s,nk:META().nick,t:Date.now()}).catch(()=>{});M.res[FBX.uid]={s,nk:META().nick};setTimeout(()=>{podRender();openOv('podium')},1600);mBanner()}
+function podRows(){const M=FBX.match;if(!M)return[];const rows=Object.entries(M.res).map(([k,o])=>({k,n:k===FBX.uid?'Kamu':nickTxt(o.nk),s:o.s,me:k===FBX.uid}));rows.sort((a,b)=>better(M.g,a.s,b.s)?-1:better(M.g,b.s,a.s)?1:0);return rows}
+function podRender(){const M=FBX.match;if(!M)return;const rows=podRows(),wait=Object.keys(M.pl).length-rows.length;$('podT').textContent=M.g==='monster'?'Tim Pembasmi Monster':'Podium '+MGN(M.g);
+ const u=UNIT[M.g]||'';const st=[1,0,2].map(i=>{const r=rows[i];return `<div class="pst p${i+1}"><div class="pn">${r?esc(r.n):'…'}</div><div class="pv">${r?r.s+' '+u:''}</div><div class="pb">${i+1}</div></div>`}).join('');
+ const tot=M.g==='monster'?`<p><b>Total tim: ${rows.reduce((a,r)=>a+(+r.s||0),0)} monster</b></p>`:'';
+ $('podB').innerHTML=`<div class="pod">${st}</div>${tot}<ol class="lb">${rows.map(r=>`<li class="${r.me?'me':''}"><span>${esc(r.n)}</span><b>${r.s} ${u}</b></li>`).join('')}</ol>${wait>0?`<p>Menunggu ${wait} pemain lagi…</p>`:''}`;
+ const me=rows.findIndex(r=>r.me);if(me>=0&&me<3&&rows.length>1&&!M.medal){M.medal=1;const m=META();m.podN=(m.podN|0)+1;addStars([15,10,5][me]);persist();checkBadges();toast(`Juara ${me+1} tanding! +${[15,10,5][me]} bintang`)}}
+/* --- peringkat online --- */
+function fbLbWrite(id){if(!FBX.on)return;const m=META(),v=m.wb[id];if(v==null||!isFinite(+v))return;FBX.R.set(FBX.P(`lb/w${wk}/${id}/${FBX.uid}`),{s:+v,nk:m.nick,t:Date.now()}).catch(()=>{})}
+function fbLbLoad(id){if(!FBX.on)return;const k='w'+wk+'/'+id;if(FBX.glbK===k&&FBX.glb[k]&&Date.now()-FBX.glbT<30000)return;if(FBX.glbK===k&&FBX.glbL&&Date.now()-FBX.glbL<5000)return;FBX.glbK=k;FBX.glbL=Date.now();const R=FBX.R;const q=R.query(FBX.P('lb/'+k),R.orderByChild('s'),LOWER.has(id)?R.limitToFirst(10):R.limitToLast(10));
+ const take=s=>{const out=[];s.forEach(c=>{const o=c.val();if(o&&isFinite(+o.s)&&okUid(c.key)&&!fbM().blk[c.key])out.push({n:c.key===FBX.uid?'Kamu':nickTxt(o.nk),v:+o.s,me:c.key===FBX.uid})});out.sort((a,b)=>better(id,a.v,b.v)?-1:1);FBX.glb[k]=out.slice(0,10);FBX.glbT=Date.now();if(UXK==='peringkat'&&!$('ux').hidden)renderUx()};
+ R.get(q).then(take).catch(()=>R.get(FBX.P('lb/'+k)).then(take)).catch(()=>{FBX.glb[k]=[]})}
+function lbRowsDay(k){const m=META(),rows=[];if(m.dd&&m.dd.d===today&&isFinite(+m.dd.b[k]))rows.push({n:'Kamu',v:+m.dd.b[k],me:1});
+ for(const p of NET.list)if(p.dy===today&&p.dbb&&isFinite(p.dbb[k]))rows.push({n:nickTxt(p.nk),v:+p.dbb[k],on:1});rows.sort((a,b)=>better(k,a.v,b.v)?-1:1);return rows.slice(0,10)}
+/* --- Kampung Cumie: kavling rumah teman di samping rumahmu --- */
+const KP=[];{const Z=ZONES.rumah;[-65,-95,-125].forEach(dx=>[-18,18].forEach(dz=>KP.push({x:Z.x+dx,z:Z.z+dz,y:Z.h+.05,g:null,u:null,lab:null,key:''})))}
+function kpBuild(slot,o){const sc=.62,W=RM.W*sc,D=RM.D*sc,g=new THREE.Group();g.position.set(slot.x,slot.y,slot.z);
+ const h=rmParse(o.house)||{it:[],wc:0};const wc=RWC[h.wc|0]||RWC[0];
+ g.add(mesh(new THREE.BoxGeometry(W,.14,D),LM('#d9a86a'),0,.07,0));const wm=LM(wc);
+ g.add(mesh(new THREE.BoxGeometry(W,2.2,.3),wm,0,1.1,-D/2));g.add(mesh(new THREE.BoxGeometry(.3,2.2,D),wm,-W/2,1.1,0));g.add(mesh(new THREE.BoxGeometry(.3,2.2,D),wm,W/2,1.1,0));
+ const inner=new THREE.Group();inner.scale.setScalar(sc);g.add(inner);let n=0;
+ for(const a of h.it){if(n++>120)break;const f=FURN[a[0]];if(!f)continue;const fg=new THREE.Group();for(const[x,y,z,w,hh,d,c]of f.b)fg.add(mesh(new THREE.BoxGeometry(w,hh,d),LM(c),x,y+.12,z,false));fg.position.set(a[1],0,a[2]);fg.rotation.y=(a[3]|0)*Math.PI/2;inner.add(fg)}
+ scene.add(g);return g}
+function kpRefresh(){if(!FBX.on)return;const list=[];for(const[u,o]of FBX.prof)if(o&&FBX.friends[u]&&o.house&&Array.isArray(o.house.it))list.push([u,o]);list.sort((a,b)=>(b[1].t||0)-(a[1].t||0));FBX.kp=list.slice(0,KP.length);
+ let win=null,wv=0;for(const k in FBX.votes)if(FBX.votes[k]>wv){wv=FBX.votes[k];win=k}
+ KP.forEach((s,i)=>{const e=FBX.kp[i];const u=e?e[0]:null,o=e?e[1]:null;const key=u?u+'|'+JSON.stringify(o.house).length+'|'+(o.house.wc|0)+'|'+(FBX.votes[u]|0)+'|'+(win===u):'empty';if(key===s.key)return;s.key=key;
+  if(s.g){scene.remove(s.g);s.g=null}if(s.lab){scene.remove(s.lab);s.lab=null}s.u=u;if(!u){s.g=new THREE.Group();s.g.position.set(s.x,s.y,s.z);s.g.add(mesh(new THREE.BoxGeometry(RM.W*.62,.1,RM.D*.62),LM('#cfe3b0'),0,.05,0,false));scene.add(s.g);s.lab=label('Kavling teman: ajak temanmu!',s.x,s.y+2.4,s.z,'#7cc35a',30);return}s.g=kpBuild(s,o);s.nk=nickTxt(o.nk);
+  s.lab=label(`${win===u?'👑 ':''}Rumah ${s.nk} · ${FBX.votes[u]|0} suara`,s.x,s.y+4.2,s.z+RM.D*.31+1,win===u?'#ffb300':'#2f7de1',34)})}
+{for(const s of KP)interact.push({x:s.x,z:s.z+RM.D*.31+1.5,r:4.5,get label(){return FBX.vMine===s.u?`Kamu memilih rumah ${s.nk}`:`Pilih rumah ${s.nk} sebagai terbagus`},when:()=>!!s.u,fn:()=>kpVote(s.u)})}
+function kpVote(u){if(!FBX.on||!okUid(u)||u===FBX.uid)return;FBX.R.set(FBX.P(`vote/w${wk}/${FBX.room}/${FBX.uid}`),u).then(()=>{toast('Pilihanmu tersimpan! Kamu boleh ganti pilihan kapan saja minggu ini.');SFX.buy();const m=META();m.st.vote=(m.st.vote|0)+1;persist()}).catch(()=>toast('Gagal memilih, coba lagi'))}
+function kpWinCheck(){let win=null,wv=0;for(const k in FBX.votes)if(FBX.votes[k]>wv){wv=FBX.votes[k];win=k}const m=META();if(win===FBX.uid&&wv>=2){m.kpw=m.kpw||{};if(!m.kpw[wk]){m.kpw[wk]=1;addStars(30);persist();checkBadges();setTimeout(()=>{toast('Rumahmu terpilih sebagai rumah terbagus di kampung minggu ini! +30 bintang');SFX.win()},1500)}}}
+/* --- laporan & blokir --- */
+function fbReport(u,why){if(!FBX.on||!okUid(u))return;const f=fbM();f.blk[u]=1;persist();FBX.R.set(FBX.P('rep/'+FBX.uid.slice(0,10)+Date.now()),{by:FBX.uid,who:u,why:why|0,room:FBX.room||'',t:Date.now()}).catch(()=>{});
+ netDrop(u);delete FBX.friends[u];FBX.R.remove(FBX.P('fr/'+FBX.uid+'/'+u)).catch(()=>{});fbProfSync();toast('Terima kasih sudah melapor. Pemain itu tidak akan terlihat lagi olehmu.')}
+/* --- UI --- */
+BADGES.push(['duta','Duta Cumie','Ajak 3 teman bergabung lewat undanganmu',m=>(m.invN|0)>=3],['podium','Juara Tanding','Naik podium di mode tanding online',m=>(m.podN|0)>=1],['kampung','Rumah Terbagus','Rumahmu terpilih terbagus di kampung',m=>!!(m.kpw&&Object.keys(m.kpw).length)]);
+{const og=gameDone;gameDone=function(id){og(id);try{const m=META();const s=RES&&RES.id===id?RES.s:null;if(s!=null&&isFinite(s)){if(!m.dd||m.dd.d!==today)m.dd={d:today,b:{}};if(m.dd.b[id]==null||better(id,s,m.dd.b[id]))m.dd.b[id]=s;persist();netDirty()}
+ if(FBX.on){fbLbWrite(id);fbMatchDone(id,s)}}catch(e){console.error(e)}}}
+{const ol=netList;netList=function(snap){ol(snap);try{const by={};for(const d of snap.docs||[]){const o=d.data?d.data():null;if(o)by[d.id]=o}for(const p of NET.list){const o=by[p.id]||{};p.dy=typeof o.dy==='string'?o.dy:'';p.dbb={};if(o.db&&typeof o.db==='object')for(const k of GKEYS)if(isFinite(+o.db[k]))p.dbb[k]=+o.db[k];p.fr=!!FBX.friends[p.id]}}catch(e){}}}
+{const og=renderUx;let LBM='w';renderUx=function(){og();const m=META();
+ if(UXK==='peringkat'&&FBX.on){const tabs=`<div class="row lbm"><button class="btn small ${LBM==='w'?'':'alt'}" data-a="lbm:w">Minggu ini</button><button class="btn small ${LBM==='d'?'':'alt'}" data-a="lbm:d">Hari ini</button><button class="btn small ${LBM==='g'?'':'alt'}" data-a="lbm:g">Semua pemain</button></div>`;
+  const B=$('uxB');B.insertAdjacentHTML('afterbegin',tabs);if(LBM!=='w'){const ol=B.querySelector('ol.lb');let rows=[];if(LBM==='d'){rows=lbRowsDay(LBK);$('uxT').textContent='Peringkat Hari Ini'}else{fbLbLoad(LBK);rows=FBX.glb['w'+wk+'/'+LBK]||[];$('uxT').textContent='10 Terbaik Semua Pemain'}
+   if(ol)ol.innerHTML=rows.length?rows.map(r=>`<li class="${r.me?'me':''}"><span>${esc(r.n)}${r.on?' ●':''}</span><b>${r.v} ${UNIT[LBK]}</b></li>`).join(''):'<li><span>Belum ada skor. Jadilah yang pertama!</span></li>'}}
+ if(UXK==='online'&&FBX.on){const f=fbM(),B=$('uxB'),fr=NET.list.filter(p=>p.fr),L=[...NET.ents.entries()];let h=`<div class="fbbox"><p>Kode temanmu: <b class="fcode">${esc(f.fc||'...')}</b></p><div class="row"><button class="btn small" data-a="fbinv">Ajak teman (WhatsApp)</button><button class="btn alt small" data-a="fbcopy">Salin link</button></div>
+  <p>Teman yang masuk lewat undanganmu: <b>${FBX.inv}</b>/3 ${FBX.inv>=3?'· Kostum Duta Cumie terbuka!':'· ajak 3 teman untuk kostum Duta Cumie'}</p>
+  <input id="fbIn" class="ux-in" maxlength="6" placeholder="Ketik kode teman (6 huruf)" aria-label="Kode teman" autocapitalize="characters"><div class="row"><button class="btn alt small" data-a="fbadd">Tambah teman</button><button class="btn alt small" data-a="fbgo">Masuk dunia teman</button></div><p id="fbMsg"></p>
+  <p>Dunia sekarang: <b>${FBX.room===f.fc?'Duniamu sendiri':'Dunia teman ('+esc(FBX.room||'')+')'}</b>${FBX.room!==f.fc?' <button class="btn alt small" data-a="fbhome">Kembali ke duniaku</button>':''}</p></div>
+  <p><b>Tanding bareng</b> (semua pemain di dunia ini bisa ikut)</p><div class="chat">${MGAMES.map(([g,n])=>`<button class="btn alt small" data-a="fbm:${g}">${n}</button>`).join('')}</div>`;
+  h+=`<p><b>Teman (${fr.length})</b></p>`+(fr.length?'<div class="plist">'+fr.slice(0,30).map(p=>`<div class="prow"><span>${esc(nickTxt(p.nk))} · Lv${p.lv}</span><span><button class="btn small" data-a="fbgoid:${esc(p.id)}">Ke dunianya</button> <button class="btn alt small" data-a="fbrep:${esc(p.id)}" aria-label="Lapor">Lapor</button></span></div>`).join('')+'</div>':'<p>Belum ada teman. Kirim link undangan atau tukar kode teman.</p>');
+  if(L.length)h+='<p><b>Sedang online di dunia ini</b></p><div class="plist">'+L.map(([id,e],j)=>`<div class="prow"><span>${esc(e.nk)} · Lv${e.lv} · ${esc(WNAME[e.w]||ZN[e.w]||'Pulau')}</span><span><button class="btn small" data-a="tp:${j}">Datangi</button> <button class="btn alt small" data-a="fbrep:${esc(id)}">Lapor</button></span></div>`).join('')+'</div>';
+  h+=`<div id="fbRep" hidden><p><b>Kenapa kamu melapor?</b> Pemain itu akan langsung disembunyikan darimu.</p><div class="chat">${REPS.map((r,i)=>`<button class="btn alt small" data-a="fbrw:${i}">${r}</button>`).join('')}</div></div>
+  <p>Aman untuk anak: nama dibuat otomatis, obrolan hanya kalimat siap pakai, dan teman ditambah lewat kode. Ajak orang tua saat pertama kali bermain online.</p>`;
+  const p0=B.querySelector('p');B.innerHTML=(p0?p0.outerHTML+'<div class="row"><button class="btn alt small" data-a="nick">Ganti nama acak</button></div>':'')+h}
+ if(UXK==='rumah'&&FBX.on){$('uxB').insertAdjacentHTML('beforeend',`<p><b>Kampung Cumie</b>: rumah teman-temanmu berdiri di sebelah rumahmu di Desa Perkebunan. Datangi papan namanya untuk memilih rumah terbagus minggu ini.${FBX.vMine?' Kamu sudah memilih.':''}</p>`)}};
+ $('ux').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const[a,v]=b.dataset.a.split(':');
+  if(a==='lbm'){LBM=v;renderUx()}
+  if(!FBX.on)return;const msg=t=>{const el=$('fbMsg');if(el)el.textContent=t};
+  if(a==='fbinv'){const t=`Ayo main Cumie bareng aku! Klik link ini untuk masuk ke duniaku: ${fbInvLink()}`;try{if(navigator.share){await navigator.share({title:'Main Cumie bareng',text:t});return}}catch(_){return}location.href='https://wa.me/?text='+encodeURIComponent(t)}
+  if(a==='fbcopy'){const l=fbInvLink();try{await navigator.clipboard.writeText(l);msg('Link tersalin! Kirim ke temanmu.')}catch(_){$('fbIn').value='';msg(l)}}
+  if(a==='fbadd'||a==='fbgo'){const c=($('fbIn').value||'').trim().toUpperCase();if(!okCode(c)){msg('Kode teman berisi 6 huruf/angka, contoh: K7QM2D');return}if(c===fbM().fc){msg('Itu kode milikmu sendiri');return}
+   const u=await fbLookup(c);if(!u){msg('Kode tidak ditemukan. Cek lagi ya.');return}await fbAddFriend(u,false);if(a==='fbgo'){closeOv('ux');fbGo(c)}else{msg('Berhasil! Kalian sekarang berteman.');SFX.buy()}}
+  if(a==='fbhome'){closeOv('ux');fbGo(fbM().fc)}
+  if(a==='fbgoid'){const o=FBX.prof.get(v);if(o&&okCode(o.fc)){closeOv('ux');fbGo(o.fc)}else toast('Temanmu belum punya dunia online')}
+  if(a==='fbm'){closeOv('ux');fbMatchStart(v)}
+  if(a==='fbrep'){FBX.repU=v;const r=$('fbRep');if(r){r.hidden=false;r.scrollIntoView({block:'center'})}}
+  if(a==='fbrw'){if(FBX.repU)fbReport(FBX.repU,+v);FBX.repU=null;renderUx()}})}
+$('mInvY').addEventListener('click',()=>{fbMatchJoin();SFX.pick()});$('mInvN').addEventListener('click',()=>{$('mInv').hidden=true});
+$('podX').addEventListener('click',()=>closeOv('podium'));OVS.push('podium');
+window.__FB=FBX;FBX.save=()=>{NET.lastW=0;NET.dirty=true;netSave()};FBX.go=fbGo;FBX.rep=fbReport;
+
+if(window.claude&&typeof window.claude.use==='function')netInit();else netInitFB();
 window.__F={rebuildPlayer,get paused(){return paused},META,gameDone,openUx,renderUx,NET,netApply,rmCode,rmDecode,rmVisit,rmHome,RV,doEmo,petFeed,petPlay,storyTalk,ST,SEASON,setRideModel,vehMul,lbRows,dailyLogin,hudMeta,BADGES,get rideV(){return rideV},get RES(){return RES},TOUR,chLink,chParse,resRich};
 
 let msGun=null;
