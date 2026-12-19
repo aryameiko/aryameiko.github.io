@@ -11,9 +11,9 @@ Selamat datang di Cumie, pulau petualangan 3D untuk anak!
 Pilih karaktermu (anak laki-laki, anak perempuan, atau Cumie si cumi pemberani), lalu jelajahi pulau besar penuh portal menuju dunia-dunia seru.
 
 16 GAME DI 12 DUNIA
-• Obby Awan, Pantai Mutiara, Pasar Malam, Bengkel Pulau
+• Rintangan Awan, Pantai Mutiara, Pasar Malam, Bengkel Pulau
 • Kabur dari Penjara, Kota Hantu (hantu kartun yang lucu), Lawan Monster di Bulan
-• Balap Pesawat, Ubin Piano, Menara Lompat, Puzzle Peti, Panggung Matahari
+• Balap Pesawat, Hujan Nada, Menara Lompat, Puzzle Peti, Panggung Matahari
 • Lompat Dinding, Bangun Menara di Kutub Salju, dan Selam Mutiara di Bawah Laut
 
 BUAT GAYAMU SENDIRI
@@ -28,7 +28,7 @@ MAIN BARENG DENGAN AMAN
 • Nama dibuat otomatis dan obrolan hanya memakai kalimat siap pakai
 
 SETIAP HARI ADA YANG BARU
-• Misi harian, hadiah login, season pass gratis setiap bulan
+• Misi harian, hadiah login, Kartu Musim gratis setiap bulan
 • Event musiman: Lebaran, 17 Agustus, Natal, Tahun Baru
 • Cerita petualangan Cumie mengumpulkan 6 kristal
 
