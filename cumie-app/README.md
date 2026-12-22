@@ -14,17 +14,15 @@ Setiap kali `cumie-3d/` atau folder ini berubah di GitHub, workflow **Cumie Andr
 Buka tab **Actions** di repo, pilih run terbaru "Cumie Android", unduh `cumie-apk-uji`, lalu pasang di HP Android
 (izinkan "pasang dari sumber tidak dikenal"). Bisa juga dijalankan manual lewat tombol **Run workflow**.
 
-## Rilis ke Google Play (AAB bertanda tangan)
+## Rilis ke Google Play (AAB)
 
-1. Buat kunci rilis sekali saja (simpan baik-baik, jangan sampai hilang):
-   `keytool -genkey -v -keystore cumie-release.jks -alias cumie -keyalg RSA -keysize 2048 -validity 10000`
-2. Di repo GitHub: Settings → Secrets and variables → Actions, tambahkan:
-   - `CUMIE_KEYSTORE_B64`: isi file `.jks` dalam base64 (`base64 -w0 cumie-release.jks`)
-   - `CUMIE_KEYSTORE_PASS` dan `CUMIE_KEY_PASS`: kata sandi yang dipakai di langkah 1
-3. Jalankan workflow **Cumie Android** lagi. Hasilnya juga berisi `cumie-release-aab` untuk diunggah ke Play Console.
-4. Di Play Console: buat aplikasi baru, pilih target usia 6–12 (program "Dirancang untuk Keluarga"),
-   isi formulir keamanan data dari `store/data-safety.md`, rating konten IARC, dan teks dari `store/listing-id.md`.
-   Akun developer Google Play perlu dibayar sekali (USD 25) dan untuk akun pribadi baru ada uji tertutup 12 penguji selama 14 hari sebelum rilis produksi.
+Caranya sama dengan aplikasi CUMIE yang satunya:
+
+1. Workflow **Cumie Android** membuat AAB yang belum ditandatangani dan menyimpannya sebagai rilis draf (hanya terlihat oleh pemilik repo).
+2. AAB ditandatangani di luar GitHub memakai upload key `cumie-game-upload.jks`. Kunci dan kata sandinya TIDAK boleh masuk repo ini, karena repo ini publik.
+3. AAB bertanda tangan diunggah ke Play Console.
+
+`versionCode` otomatis memakai nomor run workflow, `versionName` diambil dari `package.json`.
 
 ## Rilis ke App Store (iOS)
 
@@ -54,6 +52,8 @@ npx cap open android # buka di Android Studio, lalu Run
 
 ## Main bareng online di aplikasi
 
-Aplikasi memakai Firebase yang sama dengan versi web (Realtime Database + login anonim).
-Kalau App Check dipaksa aktif (enforce) untuk Realtime Database, tambahkan domain `localhost` ke daftar domain kunci reCAPTCHA Enterprise
-di Google Cloud Console, karena aplikasi berjalan dari `https://localhost`. Untuk rilis toko, lebih kuat memakai penyedia App Check Play Integrity (Android) dan App Attest (iOS).
+Aplikasi memakai Firebase yang sama dengan versi web. `server.hostname` di `capacitor.config.json` diisi domain situs ini,
+supaya kunci App Check (reCAPTCHA Enterprise) milik situs juga berlaku di aplikasi. Isi game tetap dibaca dari dalam aplikasi.
+
+Di aplikasi, main bareng online mati sejak awal. Orang tua menyalakannya di Pengaturan, Mode Orang Tua (soal hitungan + tahun lahir).
+Tautan keluar (WhatsApp) juga melewati gerbang yang sama.

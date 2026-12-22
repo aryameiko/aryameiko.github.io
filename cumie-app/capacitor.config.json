@@ -13,6 +13,14 @@
     "scrollEnabled": false
   },
   "plugins": {
-    "SplashScreen": { "launchShowDuration": 1200, "backgroundColor": "#0a8fb8", "showSpinner": false }
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "backgroundColor": "#0a8fb8",
+      "showSpinner": false
+    }
+  },
+  "server": {
+    "androidScheme": "https",
+    "hostname": "aryameiko.github.io"
   }
 }
