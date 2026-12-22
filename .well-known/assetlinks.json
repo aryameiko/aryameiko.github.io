@@ -1,12 +1,26 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.cumie.app",
       "sha256_cert_fingerprints": [
         "73:BA:94:3F:9A:CD:41:D4:AB:05:53:CF:FA:2B:AB:65:25:37:9D:9A:B2:EB:B1:A0:0A:98:50:00:6F:E4:FB:40",
         "9A:8F:0A:9C:74:44:A0:CB:91:7E:BF:EE:84:84:0C:36:B1:47:98:01:43:40:02:86:77:BF:0A:B5:3D:C9:05:6A"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.cumie.english",
+      "sha256_cert_fingerprints": [
+        "30:63:F3:14:E7:30:9B:10:8A:4A:69:C6:DB:AE:FE:38:4F:E6:49:EE:40:EC:63:BE:E2:FA:B3:D3:15:A0:83:90"
       ]
     }
   }

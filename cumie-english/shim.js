@@ -17,6 +17,7 @@ function claim(a){
   if(o&&o!==a.uid){OWNED.forEach(function(k){var v=LS.get(k);if(v!=null)LS.set(k+":"+o,v);LS.del(k);var m=LS.get(k+":"+a.uid);if(m!=null){LS.set(k,m);LS.del(k+":"+a.uid)}})}
   LS.set(OWNER,a.uid);
   if(a.nick){var p=parse(LS.get(APPKEY))||{};if(!p.nick){p.nick=a.nick;LS.set(APPKEY,JSON.stringify(p))}delete a.nick;LS.set(ACCT,JSON.stringify(a))}
+  if(a.by){var g=parse(LS.get(APPKEY))||{};g.safe=g.safe&&typeof g.safe==="object"?g.safe:{};if(!g.safe.by){g.safe.by=a.by;LS.set(APPKEY,JSON.stringify(g))}delete a.by;LS.set(ACCT,JSON.stringify(a))}
 }
 
 /* ---------- Firebase ---------- */
@@ -165,7 +166,7 @@ var MSG={
   "auth/firebase-app-check-token-is-invalid":"Pemeriksaan keamanan gagal. Muat ulang halaman, dan matikan pemblokir iklan untuk situs ini."
 };
 var say=function(e){return MSG[e&&e.code]||"Belum berhasil. Coba lagi sebentar lagi."};
-function enter(u,nick){LS.set(ACCT,JSON.stringify({uid:u.uid,email:u.email||"",nick:nick||(u.displayName||"").split(" ")[0].slice(0,24)}));location.reload()}
+function enter(u,nick,by){LS.set(ACCT,JSON.stringify({uid:u.uid,email:u.email||"",by:by||0,pw:(u.providerData||[]).some(function(x){return x.providerId==="password"}),nick:nick||(u.displayName||"").split(" ")[0].slice(0,24)}));location.reload()}
 window.CUMIE_AUTH=Object.freeze({
   ready:ready,
   server:function(){return hasCfg},
@@ -174,12 +175,22 @@ window.CUMIE_AUTH=Object.freeze({
   email:function(){return (acct()||{}).email||""},
   out:async function(){entering=true;try{await lib();await within(leave(),1500).catch(function(){});await F.signOut(auth)}catch(e){}LS.del(ACCT);location.reload()},
   /* menghapus semua data Cumie English di server. Akun emailnya tetap ada karena dipakai juga di Cumie Nav. */
-  wipe:async function(){await ready;if(!user)throw {code:"unavailable"};var db=makeDb(),u=user.uid;
+  wipe:async function(){await ready;if(!user)throw {code:"unavailable"};await wipeData();
+    entering=true;forget();await F.signOut(auth);location.reload()},
+  hasPw:function(){return user?user.providerData.some(function(x){return x.providerId==="password"}):!!(acct()||{}).pw},
+  /* menghapus data Cumie English, lalu akun emailnya (akun yang sama dengan Cumie Nav) */
+  remove:async function(pw){await ready;if(!user)throw {code:"unavailable"};
+    if(pw)await F.reauthenticateWithCredential(user,F.EmailAuthProvider.credential(user.email,pw));
+    else await F.reauthenticateWithPopup(user,new F.GoogleAuthProvider());
+    await wipeData();entering=true;await F.deleteUser(user);forget();location.reload()}
+});
+function forget(){OWNED.forEach(function(k){LS.del(k)});LS.del(OWNER);LS.del(ACCT)}
+async function wipeData(){var db=makeDb(),u=user.uid;
+    for(const n of ["chat","story"]){var d=await db.doc(n+"/"+u).get(),x=d.exists?d.data():{};for(const m of (x.msgs||[]).concat(x.items||[]))if(m&&m.img)await F.remove(R("media/"+u+"/"+m.img))}
     for(const n of ["kls","kres","cert","chat","pub","story","kcode","kreq","kmsg","liga","ortu"])await db.doc(n+"/"+u).delete();
     try{var on=await F.get(R("d/rep/"+u));if(on.exists())await F.remove(R("d/rep/"+u))}catch(e){}
     await leave();await F.remove(R("save/"+u));
-    entering=true;OWNED.forEach(function(k){LS.del(k)});LS.del(OWNER);LS.del(ACCT);await F.signOut(auth);location.reload()}
-});
+}
 /* cek sertifikat: boleh tanpa akun */
 if(hasCfg)window.CUMIE_CERT=Object.freeze({check:async function(id){if(!/^[A-Z0-9-]{4,30}$/.test(id))return null;await lib();var v=(await within(F.get(R("cek/"+id)),10000)).val();return v?parse(v.j):null}});
 /* hitungan pemakaian (tanpa id pemain) */
@@ -189,7 +200,7 @@ if(hasCfg)window.CUMIE_STAT=Object.freeze({
 });
 
 /* ---------- gerbang daftar/masuk ---------- */
-var CSS="#masuk{position:fixed;inset:0;z-index:99990;overflow:auto;background:linear-gradient(#5cc3f2,#2540b5);display:flex;padding:16px;font:17px/1.45 Nunito,system-ui,sans-serif;color:#0d1640}#masuk *{box-sizing:border-box}#masuk form{margin:auto;width:100%;max-width:420px;background:#fff;border-radius:24px;padding:20px;box-shadow:0 12px 40px rgba(13,22,64,.35)}#masuk h1{font:600 27px/1.15 Fredoka,sans-serif;margin:6px 0 4px;text-align:center}#masuk p{margin:0 0 12px;text-align:center}#masuk img{display:block;width:84px;height:84px;margin:0 auto;border-radius:22px}#masuk label{display:block;font-weight:800;margin:10px 0 4px}#masuk input:not([type=checkbox]){width:100%;font:inherit;padding:12px;border-radius:14px;border:2px solid #c3cae8;background:#fff;color:#0d1640}#masuk input:focus-visible,#masuk button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}#masuk button{font:800 17px Nunito,sans-serif;cursor:pointer;min-height:48px;border-radius:14px;border:0;padding:10px 14px;color:#0d1640}#masuk button:disabled{opacity:.55}#masuk .go{width:100%;background:#ffd23f;margin-top:14px;font-size:19px}#masuk .g{width:100%;background:#fff;border:2px solid #c3cae8;display:flex;gap:10px;align-items:center;justify-content:center}#masuk .seg{display:flex;gap:6px;background:#eef1ff;border-radius:16px;padding:4px;margin:0 0 12px}#masuk .seg button{flex:1;background:none;min-height:44px}#masuk .seg [aria-pressed=true]{background:#1d3fbb;color:#fff}#masuk .or{display:flex;align-items:center;gap:10px;color:#4d5680;margin:12px 0 2px;font-size:15px}#masuk .or:before,#masuk .or:after{content:'';flex:1;height:1px;background:#c3cae8}#masuk .ok{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px;margin:14px 0 0}#masuk .ok input{width:22px;height:22px;flex:none;margin:0}#masuk .lk{background:none;text-decoration:underline;width:100%;color:#1d3fbb;min-height:44px}#masuk .er{color:#b3123a;font-weight:800;text-align:center;min-height:1.4em;margin:10px 0 0}#masuk .er.fine{color:#0b6b3a}#masuk small{color:#4d5680;display:block;margin-top:4px}#masuk a{color:#1d3fbb}";
+var CSS="#masuk{position:fixed;inset:0;z-index:99990;overflow:auto;background:linear-gradient(#5cc3f2,#2540b5);display:flex;padding:16px;font:17px/1.45 Nunito,system-ui,sans-serif;color:#0d1640}#masuk *{box-sizing:border-box}#masuk form{margin:auto;width:100%;max-width:420px;background:#fff;border-radius:24px;padding:20px;box-shadow:0 12px 40px rgba(13,22,64,.35)}#masuk h1{font:600 27px/1.15 Fredoka,sans-serif;margin:6px 0 4px;text-align:center}#masuk p{margin:0 0 12px;text-align:center}#masuk img{display:block;width:84px;height:84px;margin:0 auto;border-radius:22px}#masuk label{display:block;font-weight:800;margin:10px 0 4px}#masuk input:not([type=checkbox]){width:100%;font:inherit;padding:12px;border-radius:14px;border:2px solid #c3cae8;background:#fff;color:#0d1640}#masuk input:focus-visible,#masuk button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}#masuk button{font:800 17px Nunito,sans-serif;cursor:pointer;min-height:48px;border-radius:14px;border:0;padding:10px 14px;color:#0d1640}#masuk button:disabled{opacity:.55}#masuk .go{width:100%;background:#ffd23f;margin-top:14px;font-size:19px}#masuk .g{width:100%;background:#fff;border:2px solid #c3cae8;display:flex;gap:10px;align-items:center;justify-content:center}#masuk .seg{display:flex;gap:6px;background:#eef1ff;border-radius:16px;padding:4px;margin:0 0 12px}#masuk .seg button{flex:1;background:none;min-height:44px}#masuk .seg [aria-pressed=true]{background:#1d3fbb;color:#fff}#masuk .or{display:flex;align-items:center;gap:10px;color:#4d5680;margin:12px 0 2px;font-size:15px}#masuk .or:before,#masuk .or:after{content:'';flex:1;height:1px;background:#c3cae8}#masuk .ok{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px;margin:14px 0 0}#masuk .ok input{width:22px;height:22px;flex:none;margin:0}#masuk .lk{background:none;text-decoration:underline;width:100%;color:#1d3fbb;min-height:44px}#masuk .er{color:#b3123a;font-weight:800;text-align:center;min-height:1.4em;margin:10px 0 0}#masuk .er.fine{color:#0b6b3a}#masuk small{color:#4d5680;display:block;margin-top:4px}#masuk .kid{background:#fff6d6;border-radius:16px;padding:12px;margin-top:12px}#masuk a{color:#1d3fbb}";
 var GG='<svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 var esc=function(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 function gate(){
@@ -199,20 +210,31 @@ function gate(){
   var q=function(n){return el.querySelector("[name="+n+"]")};
   var err=function(t,fine){var e=el.querySelector(".er");e.textContent=t;e.className="er"+(fine?" fine":"")};
   var lock=function(b){busy=b;el.querySelectorAll("button").forEach(function(x){x.disabled=b})};
-  var keep=function(){["email","nick"].forEach(function(n){if(q(n))val[n]=q(n).value.trim()});if(q("ok"))val.ok=q("ok").checked};
-  var agreed=function(){keep();if(mode==="new"&&!val.ok){err("Centang dulu kotak persetujuan di bawah.");q("ok").focus();return false}return true};
+  var keep=function(){["email","nick","by"].forEach(function(n){if(q(n))val[n]=q(n).value.trim()});if(q("ok"))val.ok=q("ok").checked};
+  var year=function(v){v=parseInt(v,10);var n=new Date().getFullYear();return v>=n-110&&v<=n-3?v:0};
+  /* pertanyaan umur netral; untuk anak, bagian berikutnya diisi orang dewasa */
+  var sum=[6+Math.floor(Math.random()*4),12+Math.floor(Math.random()*8)];
+  var ages=function(){if(mode!=="new")return true;var y=year(val.by),n=new Date().getFullYear();
+    if(!y){err("Tulis tahun lahir pemain dengan 4 angka.");q("by").focus();return false}
+    if(n-y>18&&!val.kid)return true;
+    if(!val.kid){var pw=q("pw").value;val.kid=true;paint();q("pw").value=pw;err("Bagian “Untuk orang tua” diisi oleh orang tua atau guru.");q("ay").focus();return false}
+    var a=year(q("ay").value);if(!a||n-a<=18||parseInt(q("aq").value,10)!==sum[0]*sum[1]){err("Bagian “Untuk orang tua” belum cocok. Minta orang dewasa mengisinya.");return false}
+    return true};
+  var agreed=function(){keep();if(!ages())return false;if(mode==="new"&&!val.ok){err("Centang dulu kotak persetujuan di bawah.");q("ok").focus();return false}return true};
   function paint(){var n=mode==="new";
     el.innerHTML='<form novalidate><img src="icon-192.png" alt="Kapten Cumie" width="84" height="84"><h1>'+(n?"Daftar Cumie English":"Masuk ke Cumie English")+'</h1><p>'+(n?"Gratis. Daftar sekali, progresmu tersimpan di semua HP.":"Akun Cumie Nav juga bisa dipakai di sini.")+'</p>'
     +'<div class="seg"><button type="button" data-m="new" aria-pressed="'+n+'">Daftar baru</button><button type="button" data-m="old" aria-pressed="'+!n+'">Sudah punya akun</button></div>'
-    +'<button type="button" class="g" data-g>'+GG+(n?"Daftar dengan Google":"Masuk dengan Google")+'</button><div class="or">atau dengan email</div>'
+        +(n?'<label for="mkY">Tahun lahir pemain</label><input id="mkY" name="by" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Contoh: 2001" value="'+esc(val.by)+'"'+(val.kid?" readonly":"")+'>':"")
+    +(n&&val.kid?'<div class="kid"><b>Untuk orang tua</b><label for="mkA">Tahun lahir orang tua atau guru</label><input id="mkA" name="ay" type="text" inputmode="numeric" maxlength="4" autocomplete="off"><label for="mkQ">Berapa '+sum[0]+' × '+sum[1]+'?</label><input id="mkQ" name="aq" type="text" inputmode="numeric" maxlength="4" autocomplete="off"></div>':"")
+    +'<button type="button" class="g" data-g'+(n?' style="margin-top:14px"':'')+'>'+GG+(n?"Daftar dengan Google":"Masuk dengan Google")+'</button><div class="or">atau dengan email</div>'
     +(n?'<label for="mkN">Nama panggilan</label><input id="mkN" name="nick" maxlength="24" autocomplete="nickname" value="'+esc(val.nick)+'"><small>Terlihat di ranking. Jangan pakai nama lengkap.</small>':"")
     +'<label for="mkE">Email</label><input id="mkE" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="nama@contoh.com" value="'+esc(val.email)+'">'+(n?'<small>Untuk anak, pakai email orang tua. Pemain lain tidak bisa melihat email ini.</small>':"")
     +'<label for="mkP">Kata sandi</label><input id="mkP" name="pw" type="password" autocomplete="'+(n?"new-password":"current-password")+'"'+(n?' placeholder="Minimal 8 huruf atau angka"':"")+'>'
-    +(n?'<label class="ok"><input type="checkbox" name="ok"'+(val.ok?" checked":"")+'><span>Saya setuju dengan <a href="privasi.html" target="_blank" rel="noopener">kebijakan privasi</a>. Untuk anak, orang tua yang menyetujui.</span></label>':"")
+    +(n?'<label class="ok"><input type="checkbox" name="ok"'+(val.ok?" checked":"")+'><span>Saya setuju dengan <a href="privasi.html" target="_blank" rel="noopener">kebijakan privasi</a> dan <a href="aturan.html" target="_blank" rel="noopener">aturan pakai</a>. Untuk anak, orang tua yang menyetujui.</span></label>':"")
     +'<div class="er" role="alert"></div><button class="go">'+(n?"Daftar dan mulai main":"Masuk")+'</button>'+(n?"":'<button type="button" class="lk" data-f>Lupa kata sandi?</button>')+'</form>';
     if(navigator.onLine===false)err(MSG["auth/network-request-failed"]);
   }
-  var run=async function(fn){if(busy)return;err("");lock(true);entering=true;try{await lib();var u=await fn();if(u)return enter(u,mode==="new"?val.nick:"")}catch(e){if(!/popup-closed|cancelled-popup|user-cancelled/.test(e&&e.code||""))err(say(e))}lock(false)};
+  var run=async function(fn){if(busy)return;err("");lock(true);entering=true;try{await lib();var u=await fn();if(u)return enter(u,mode==="new"?val.nick:"",mode==="new"?year(val.by):0)}catch(e){if(!/popup-closed|cancelled-popup|user-cancelled/.test(e&&e.code||""))err(say(e))}lock(false)};
   el.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
     if(b.dataset.m){keep();mode=b.dataset.m;return paint()}
     if("g" in b.dataset){if(!agreed())return;return run(async function(){var g=new F.GoogleAuthProvider();g.setCustomParameters({prompt:"select_account"});

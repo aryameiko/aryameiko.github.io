@@ -672,7 +672,7 @@ body.ax-rm *,body.ax-rm *::before,body.ax-rm *::after{animation:none!important;t
  </div>
 </header>
 <main class="wrap" id="app"><p>Memuat Cumie English…</p></main>
-<footer><div class="wrap">Cumie English · kemajuan disimpan di perangkat ini · chat terenkripsi, khusus bahasa Inggris<nav class="seo" aria-label="Materi gratis">Materi gratis: <a href="kosakata-a1.html">Kosakata A1</a> · <a href="kosakata-a2.html">Kosakata A2</a> · <a href="kosakata-b1.html">Kosakata B1</a> · <a href="kosakata-b2.html">Kosakata B2</a> · <a href="kosakata-c1.html">Kosakata C1</a> · <a href="kosakata-c2.html">Kosakata C2</a> · <a href="tata-bahasa.html">Tata bahasa</a> · <a href="bacaan.html">Bacaan</a> · <a href="latihan-tes.html">Latihan tes</a> · <a href="guru.html">Untuk guru</a> · <a href="privasi.html">Privasi</a></nav></div></footer>
+<footer><div class="wrap">Cumie English · kemajuan disimpan di perangkat ini · chat terenkripsi, khusus bahasa Inggris<nav class="seo" aria-label="Materi gratis">Materi gratis: <a href="kosakata-a1.html">Kosakata A1</a> · <a href="kosakata-a2.html">Kosakata A2</a> · <a href="kosakata-b1.html">Kosakata B1</a> · <a href="kosakata-b2.html">Kosakata B2</a> · <a href="kosakata-c1.html">Kosakata C1</a> · <a href="kosakata-c2.html">Kosakata C2</a> · <a href="tata-bahasa.html">Tata bahasa</a> · <a href="bacaan.html">Bacaan</a> · <a href="latihan-tes.html">Latihan tes</a> · <a href="guru.html">Untuk guru</a> · <a href="privasi.html">Privasi</a> · <a href="aturan.html">Aturan pakai</a> · <a href="hapus-akun.html">Hapus akun</a></nav></div></footer>
 <button id="cwl" data-cw="open" aria-label="Buka chat" hidden><span id="cwlIc"></span><b>Chat</b><span id="cwlB" hidden></span></button>
 <section id="cw" class="cw" aria-label="Chat Cumie English" hidden></section>
 <div id="lb" hidden role="dialog" aria-label="Gambar diperbesar"><button id="lbX" aria-label="Tutup gambar">Tutup</button><img id="lbImg" alt="Gambar diperbesar"></div>
@@ -5460,7 +5460,72 @@ document.addEventListener("click",e=>{const b=e.target.closest('[data-bg="stMic"
  if(HEAR){HEAR.stop();return}const el=$("stW");if(el)el.textContent="🎤 Bacalah kalimat di atas dengan suara keras…";b.textContent="⏹️ Selesai";
  document.querySelectorAll("#stTx .stw").forEach(s=>s.classList.remove("stok","stno"));
  hear(p=>{const el=$("stW");if(el)el.textContent="🎤 "+p},Math.min(15000,4000+en.split(" ").length*700)).then(h=>{b.textContent="🎤 Baca bersama";if(!h){const el=$("stW");if(el)el.textContent="Suara belum terdengar. Coba lagi lebih dekat ke HP.";return}stMicRes(en,h)},e=>{b.textContent="🎤 Baca bersama";noMic(e);toast("Mikrofon belum bisa dipakai. Izinkan mikrofon lalu coba lagi.")})});
-
+/* ---------- 👪 izin orang tua untuk chat (syarat aplikasi anak di Google Play) ----------
+   P.safe.by = tahun lahir pemain, P.safe.adt = waktu orang dewasa mengizinkan, P.safe.tip = waktu aturan aman disetujui.
+   Selama belum lengkap, chat, Momen, sapaan, duel, dan chat kelas mati. Hanya di versi web (juga aplikasi Android). */
+const FAM=!!(window.CUMIE_AUTH&&window.CUMIE_AUTH.server());
+const YNOW=new Date().getFullYear();
+const okYear=y=>Number.isInteger(y)&&y>=YNOW-110&&y<=YNOW-3;
+const isKid=()=>!okYear(SAF().by)||YNOW-SAF().by<=18; /* tahun lahir saja: yang mungkin masih 17 dihitung anak */
+const chatOk=()=>{if(!FAM)return true;const S=SAF();return okYear(S.by)&&(!isKid()||!!(S.adt&&S.pin))&&!!S.tip};
+function famEnforce(){if(!FAM)return;const S=SAF();if(!okYear(S.by))delete S.by;if(S.adt&&!S.pin)S.adt=0;if(!chatOk()&&S.m!=="off")S.m="off"}
+famEnforce();
+{const _s=save;save=function(){famEnforce();return _s.apply(this,arguments)}}
+let FAMN=null;
+function famGate(why,fn,tip=true){ /* langkah yang kurang ditanyakan satu per satu, lalu fn dijalankan */
+ if(!FAM)return fn();const S=SAF();FAMN={why,fn,tip};
+ if(!okYear(S.by))return famYear();
+ if(isKid()&&!(S.adt&&S.pin))return S.pin?needPin(why,()=>{SAF().adt=Date.now();save();famNext()}):famAdult(why);
+ if(tip&&!S.tip)return famTip();
+ FAMN=null;fn();
+}
+function famNext(){const f=FAMN;if(f)famGate(f.why,f.fn,f.tip)}
+function famYear(){ovl(`<h3>🎂 Tahun lahir pemain</h3><p class="muted">Tulis tahun lahir orang yang bermain di akun ini. Tahun lahir tidak terlihat oleh pemain lain.</p><label for="fmY" style="font-weight:800">Tahun lahir</label><input id="fmY" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Contoh: 2001"><p class="cwnote info" id="fmN" role="status"></p><div class="row" style="justify-content:flex-end"><button class="ghost" data-fm="x">Nanti</button><button class="pri" data-fm="year">Lanjut</button></div>`)}
+let FQ=[0,0];
+function famAdult(why){FQ=[6+Math.floor(Math.random()*4),12+Math.floor(Math.random()*8)];
+ ovl(`<h3>👪 Bagian orang tua atau guru</h3><p class="muted">${esc(why)} Berikan HP ini ke orang tua atau guru untuk mengisi bagian ini.</p>
+ <label for="fmA" style="font-weight:800">Tahun lahir orang tua atau guru</label><input id="fmA" type="text" inputmode="numeric" maxlength="4" autocomplete="off">
+ <label for="fmQ" style="font-weight:800">Berapa ${FQ[0]} × ${FQ[1]}?</label><input id="fmQ" type="text" inputmode="numeric" maxlength="4" autocomplete="off">
+ <label for="fmP" style="font-weight:800">Buat PIN orang tua (4–8 angka)</label><input id="fmP" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password">
+ <label for="fmP2" style="font-weight:800">Ulangi PIN</label><input id="fmP2" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password">
+ <p class="muted" style="margin:6px 0 0">PIN dipakai untuk mengatur chat, teman, dan batas waktu. Jangan beri tahu anak.</p>
+ <p class="cwnote info" id="fmN" role="status"></p><div class="row" style="justify-content:flex-end"><button class="ghost" data-fm="x">Batal</button><button class="pri" data-fm="adult">Izinkan</button></div>`,true)}
+function famTip(){ovl(`<h3>🛡️ Sebelum mulai chat</h3><ul class="fmtip"><li>Orang di internet belum tentu seperti yang dia katakan.</li><li>Jangan bagikan nama lengkap, nomor HP, alamat, sekolah, foto diri, atau kata sandi.</li><li>Jangan mau diajak bertemu orang yang hanya dikenal dari internet.</li><li>Pakai kata yang sopan. Jangan kirim gambar yang tidak pantas atau mengganggu orang lain.</li><li>Ada yang membuatmu tidak nyaman? Ketuk 🚩 Laporkan, blokir, lalu ceritakan ke orang tua atau guru.</li></ul><p class="muted">Akun yang melanggar <a href="aturan.html" target="_blank" rel="noopener">aturan pakai</a> bisa dibisukan.</p><div class="row" style="justify-content:flex-end"><button class="ghost" data-fm="x">Nanti</button><button class="pri" data-fm="tip">Saya paham dan setuju</button></div>`,true)}
+document.head.insertAdjacentHTML("beforeend","<style>.fmtip{padding-left:20px;margin:8px 0}.fmtip li{margin:6px 0}</style>");
+const famWhy="Chat dengan pemain lain perlu izin orang dewasa.";
+document.addEventListener("click",async e=>{
+ const b=e.target.closest("[data-fm]");if(!b)return;const a=b.dataset.fm,n=$("fmN"),bad=t=>{if(n){n.className="cwnote bad";n.textContent=t}},num=i=>parseInt((($(i)||{}).value||"").trim(),10);
+ if(a==="x"){FAMN=null;return ovlClose()}
+ if(a==="year"){const y=num("fmY");if(!okYear(y))return bad("Tulis tahun lahir dengan 4 angka.");SAF().by=y;save();return famNext()}
+ if(a==="adult"){const y=num("fmA"),p=($("fmP")||{}).value||"";
+  if(!okYear(y)||YNOW-y<=18||num("fmQ")!==FQ[0]*FQ[1])return bad("Belum cocok. Bagian ini hanya untuk orang dewasa.");
+  if(!/^\d{4,8}$/.test(p))return bad("PIN harus 4 sampai 8 angka.");if(p!==($("fmP2")||{}).value)return bad("Kedua PIN tidak sama.");
+  const S=SAF();S.pin=await pinHash(p);S.adt=Date.now();PINOK=Date.now();save();return famNext()}
+ if(a==="tip"){SAF().tip=Date.now();save();return famNext()}
+ if(a==="chat")return famGate(famWhy,()=>{if(SAF().m==="off")sfMode("teman");ovlClose()});
+ if(a==="kelas")return famGate(famWhy,()=>{ovlClose();render()});
+ if(a==="del")return famDel();
+ if(a==="delY"){const pw=$("fmD");if(pw&&!pw.value)return bad("Tulis kata sandimu.");b.disabled=true;b.textContent="Menghapus…";SYNC.on=false;clearTimeout(SYNC.t);
+  return window.CUMIE_AUTH.remove(pw?pw.value:"").catch(x=>{SYNC.on=true;b.disabled=false;b.textContent="Ya, hapus akun";const c=String(x&&x.code||"");bad(/wrong-password|invalid-credential/.test(c)?"Kata sandi salah.":/popup|cancel/.test(c)?"Dibatalkan. Akunmu belum dihapus.":"Belum terhapus. Cek internet lalu coba lagi.")})}
+});
+/* menyalakan chat dari pengaturan, chat kelas, dan bergabung ke kelas */
+{const _m=sfMode;sfMode=function(v){if(v==="off"||chatOk())return _m(v);return famGate(famWhy,()=>{_m(v);if($("ovl").hidden)sfOpen()})}}
+{const _p=storyPost;storyPost=function(){if(!chatOk())return famGate(famWhy,()=>ovlClose());return _p.apply(this,arguments)}}
+{const _k=kcBox;kcBox=function(t,c){if(chatOk())return _k(t,c);return `<div class="sktile kc"><b>💬 Chat kelas</b><p class="muted">Chat kelas belum menyala di akun ini.</p><button class="yel" data-fm="kelas">Nyalakan chat</button></div>`}}
+{const _k=kcSend;kcSend=async function(){if(chatOk())return _k.apply(this,arguments)}}
+{const _j=skJoin;skJoin=function(){const S=SAF();if(!FAM||(okYear(S.by)&&(!isKid()||(S.adt&&S.pin))))return _j.apply(this,arguments);
+ const v=["kjCode","kjName","kjAbs"].map(i=>($(i)||{}).value||"");
+ return famGate("Bergabung ke kelas mengirim nama lengkap ke guru, jadi perlu izin orang dewasa.",()=>{toast("Izin diterima. Ketuk “Minta bergabung” sekali lagi.");clJoin(v[0]);["kjCode","kjName","kjAbs"].forEach((i,n)=>{const e=$(i);if(e)e.value=v[n]})},false)}}
+/* hapus akun: datanya dan akun emailnya */
+{const _a=acctShow;acctShow=function(){const r=_a.apply(this,arguments);const w=document.querySelector('#ovl [data-pl="auWipe"]');if(FAM&&w&&!document.querySelector('#ovl [data-fm="del"]'))w.insertAdjacentHTML("beforebegin",`<button class="ghost" data-fm="del">Hapus akun</button>`);return r}}
+function famDel(){const AU=window.CUMIE_AUTH,pw=AU.hasPw();ovl(`<div class="acct"><h2 style="margin:0 0 8px">Hapus akun?</h2><p>Akun <b style="overflow-wrap:anywhere">${esc(AU.email())}</b> dan semua datanya di Cumie English akan dihapus: progres, chat, gambar, kelas, dan ranking. Ini tidak bisa dibatalkan.</p><p><b>Akun ini juga dipakai di Cumie Nav.</b> Setelah dihapus, kamu tidak bisa masuk ke Cumie Nav dengan akun ini. Kalau hanya ingin berhenti dari Cumie English, pilih “Hapus data” saja.</p>${pw?`<label for="fmD" style="font-weight:800">Kata sandi</label><input id="fmD" type="password" autocomplete="current-password">`:`<p class="muted">Google akan meminta kamu memilih akunmu sekali lagi.</p>`}<p class="cwnote info" id="fmN" role="status"></p><div class="row" style="justify-content:flex-end"><button class="pri" data-pl="acct">Batal</button><button class="ghost" data-fm="delY">Ya, hapus akun</button></div></div>`)}
+/* tautan #akun (dari halaman hapus akun): tampil di atas peti harian */
+{try{if(location.hash==="#akun"){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}const iv=setInterval(()=>{if($("intro"))return;clearInterval(iv);acctShow()},1500)}}catch(e){}}
+/* sekali saja: pemain dewasa ditawari menyalakan chat, akun lama ditanya tahun lahir */
+if(FAM){const t0=Date.now(),iv=setInterval(()=>{if(!SYNC.on&&Date.now()-t0<9000)return;clearInterval(iv);whenFree(()=>{const S=SAF();if(chatOk()||S.askd)return;
+ if(okYear(S.by)&&isKid())return;S.askd=1;save();
+ if(!okYear(S.by)){FAMN={why:famWhy,tip:true,fn:()=>{sfMode("teman");ovlClose()}};return famYear()}
+ famGate(famWhy,()=>{sfMode("teman");ovlClose()})})},1000)}
 
 
 
