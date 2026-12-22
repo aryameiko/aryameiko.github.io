@@ -1,18 +1,26 @@
 # Jawaban formulir keamanan data (Play) dan label privasi (App Store)
 
-Dasar: Cumie menyimpan progres di perangkat. Main bareng online memakai Firebase (Google) milik Meiko dengan login anonim.
+Dasar: progres disimpan di perangkat. Main bareng online memakai Firebase (Google) milik Meiko dengan login anonim, dan di aplikasi mati sampai orang dewasa menyalakannya.
 
-| Data | Dikumpulkan? | Untuk apa | Dibagikan ke pihak ketiga? |
-|---|---|---|---|
-| Nama, email, nomor HP, alamat, lokasi | Tidak | - | - |
-| Foto, video, audio, kontak, file | Tidak | - | - |
-| ID pengguna acak (login anonim Firebase) | Ya | Fungsi aplikasi (main bareng) | Tidak (Firebase hanya pemroses data) |
-| Nama panggilan otomatis, tampilan avatar, level, skor, kode teman, klub, susunan rumah | Ya | Fungsi aplikasi (teman, peringkat, kampung) | Tidak |
-| Laporan pemain (alasan pilihan) | Ya | Keamanan | Tidak |
-| Data pembayaran | Tidak (tidak ada pembelian) | - | - |
-| Iklan / pelacakan | Tidak | - | - |
+## Pertanyaan umum
 
-- Data dienkripsi saat dikirim (HTTPS).
-- Pengguna bisa meminta penghapusan data online lewat kontak pengembang di halaman toko.
-- App Store "Privacy Nutrition Label": pilih "Data Not Linked to You" untuk User ID dan Gameplay Content, tujuan "App Functionality". Tidak ada "Data Used to Track You".
-- Program "Designed for Families" (Play) dan Kids Category (App Store): tanpa iklan, tanpa link keluar tanpa gerbang orang tua (tombol Ajak teman WhatsApp sebaiknya diberi gerbang orang tua sebelum rilis di Kids Category App Store).
+| Pertanyaan di Play Console | Jawaban |
+|---|---|
+| Apakah aplikasi mengumpulkan atau membagikan data pengguna? | Ya |
+| Apakah semua data dienkripsi saat dikirim? | Ya |
+| Apakah pengguna bisa meminta penghapusan data? | Ya (tombol "Hapus data online" di Mode Orang Tua, atau email) |
+
+## Jenis data
+
+| Jenis data di formulir | Dikumpulkan | Dibagikan | Wajib/opsional | Tujuan |
+|---|---|---|---|---|
+| Info pribadi: ID pengguna (ID anonim acak) | Ya | Tidak | Opsional | Fungsi aplikasi |
+| Aktivitas aplikasi: tindakan lain (level, skor, avatar, teman, klub, rumah, laporan pemain) | Ya | Tidak | Opsional | Fungsi aplikasi; pencegahan penipuan dan keamanan |
+| ID perangkat atau ID lainnya (pemeriksaan App Check / reCAPTCHA) | Ya | Tidak | Opsional | Pencegahan penipuan dan keamanan |
+| Nama, email, nomor HP, alamat, lokasi | Tidak | - | - | - |
+| Foto, video, audio, kontak, file, pesan | Tidak | - | - | - |
+| Info keuangan / pembelian | Tidak | - | - | - |
+
+- "Opsional" karena semua game bisa dimainkan tanpa menyalakan online.
+- Tidak ada iklan, tidak ada ID iklan (AD_ID), tidak ada analitik.
+- App Store "Privacy Nutrition Label": "Data Not Linked to You" untuk User ID, Gameplay Content, dan Device ID, tujuan "App Functionality". Tidak ada "Data Used to Track You".

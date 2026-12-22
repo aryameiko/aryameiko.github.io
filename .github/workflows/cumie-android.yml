@@ -3,20 +3,18 @@ name: Cumie Android
 on:
   workflow_dispatch:
   push:
-    branches: [claude/project-thread-1tshcc]
+    branches: [claude/project-thread-1tshcc, claude/cumie-play-store]
     paths:
       - 'cumie-3d/**'
       - 'cumie-app/**'
       - '.github/workflows/cumie-android.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   android:
     runs-on: ubuntu-latest
-    env:
-      HAS_KS: ${{ secrets.CUMIE_KEYSTORE_B64 != '' }}
     defaults:
       run:
         working-directory: cumie-app
@@ -38,23 +36,23 @@ jobs:
           npx cap add android
           npx capacitor-assets generate --android --iconBackgroundColor '#0a8fb8' --iconBackgroundColorDark '#0a6f90' --splashBackgroundColor '#0a8fb8' --splashBackgroundColorDark '#063f54'
           npx cap sync android
+          VN=$(node -p "require('./package.json').version")
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"$VN\"/" android/app/build.gradle
+          grep -E "versionCode|versionName" android/app/build.gradle
+          grep -q "versionCode ${{ github.run_number }}$" android/app/build.gradle
+          grep -E "SdkVersion" android/variables.gradle
       - name: APK uji (debug)
         run: cd android && ./gradlew assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: cumie-apk-uji
           path: cumie-app/android/app/build/outputs/apk/debug/*.apk
-      - name: AAB rilis bertanda tangan (kalau kunci sudah diisi)
+      - name: AAB rilis (belum ditandatangani)
+        run: cd android && ./gradlew bundleRelease --no-daemon
+      - name: Simpan AAB sebagai rilis draf (hanya terlihat oleh pemilik repo)
         env:
-          KS_B64: ${{ secrets.CUMIE_KEYSTORE_B64 }}
-          KS_PASS: ${{ secrets.CUMIE_KEYSTORE_PASS }}
-          KEY_PASS: ${{ secrets.CUMIE_KEY_PASS }}
-        if: env.HAS_KS == 'true'
+          GH_TOKEN: ${{ github.token }}
         run: |
-          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/cumie.jks"
-          npx cap build android --keystorepath "$RUNNER_TEMP/cumie.jks" --keystorepass "$KS_PASS" --keystorealias cumie --keystorealiaspass "$KEY_PASS" --androidreleasetype AAB
-      - uses: actions/upload-artifact@v4
-        if: hashFiles('cumie-app/android/app/build/outputs/bundle/release/*.aab') != ''
-        with:
-          name: cumie-release-aab
-          path: cumie-app/android/app/build/outputs/bundle/release/*.aab
+          cp android/app/build/outputs/bundle/release/app-release.aab cumie-game-unsigned.aab
+          TAG="cumie-android-${{ github.run_number }}"
+          gh release create "$TAG" cumie-game-unsigned.aab --draft --title "$TAG (draf, internal)" --notes "Build ${{ github.sha }}" --target "${{ github.sha }}"

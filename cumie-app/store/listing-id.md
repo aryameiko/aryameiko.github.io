@@ -34,6 +34,7 @@ SETIAP HARI ADA YANG BARU
 
 UNTUK ORANG TUA
 • Gratis, tanpa iklan, tanpa pembelian dalam aplikasi
+• Main bareng online mati sejak awal, hanya orang dewasa yang bisa menyalakannya
 • Mode Orang Tua: batas waktu main harian dan laporan 7 hari
 • Tersedia dalam Bahasa Indonesia dan Bahasa Inggris
 

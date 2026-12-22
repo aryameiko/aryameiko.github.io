@@ -34,6 +34,7 @@ SOMETHING NEW EVERY DAY
 
 FOR PARENTS
 • Free, no ads, no in-app purchases
+• Online play is off by default and only an adult can turn it on
 • Parent Mode: daily play limit and a 7-day report
 • Available in Indonesian and English
 
