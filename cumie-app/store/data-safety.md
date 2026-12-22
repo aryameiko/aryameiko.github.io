@@ -18,7 +18,8 @@ Dasar: progres disimpan di perangkat. Main bareng online memakai Firebase (Googl
 | Aktivitas aplikasi: tindakan lain (level, skor, avatar, teman, klub, rumah, laporan pemain) | Ya | Tidak | Opsional | Fungsi aplikasi; pencegahan penipuan dan keamanan |
 | ID perangkat atau ID lainnya (pemeriksaan App Check / reCAPTCHA) | Ya | Tidak | Opsional | Pencegahan penipuan dan keamanan |
 | Nama, email, nomor HP, alamat, lokasi | Tidak | - | - | - |
-| Foto, video, audio, kontak, file, pesan | Tidak | - | - | - |
+| Pesan: pesan dalam aplikasi lainnya (kalimat siap pakai dan emote) | Ya | Tidak | Opsional | Fungsi aplikasi |
+| Foto, video, audio, kontak, file, email/SMS | Tidak | - | - | - |
 | Info keuangan / pembelian | Tidak | - | - | - |
 
 - "Opsional" karena semua game bisa dimainkan tanpa menyalakan online.

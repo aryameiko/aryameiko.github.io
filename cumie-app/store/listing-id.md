@@ -1,6 +1,6 @@
 # Cumie — teks toko aplikasi (Bahasa Indonesia)
 
-**Nama aplikasi (maks. 30):** Cumie: Pulau Petualangan 3D
+**Nama aplikasi (maks. 30):** Game Cumie
 
 **Deskripsi singkat (maks. 80):** Jelajahi pulau 3D, main 17 game seru, dan bangun duniamu bareng teman!
 
@@ -38,6 +38,6 @@ UNTUK ORANG TUA
 • Mode Orang Tua: batas waktu main harian dan laporan 7 hari
 • Tersedia dalam Bahasa Indonesia dan Bahasa Inggris
 
-**Kategori:** Game > Petualangan (Play: Families / "Dirancang untuk keluarga"), usia target 6–8 dan 9–12
+**Kategori:** Game > Petualangan (Play: Families / "Dirancang untuk keluarga"), usia target 9–12 (6–8 tertutup karena rating ESRB 10+)
 **Rating konten:** isi kuesioner IARC; jawaban: kekerasan kartun ringan (pistol air mainan, hantu kartun), interaksi pengguna terbatas (frasa siap pakai), tanpa pembelian, tanpa iklan.
 **Kebijakan privasi:** https://aryameiko.github.io/cumie-3d/privacy.html
