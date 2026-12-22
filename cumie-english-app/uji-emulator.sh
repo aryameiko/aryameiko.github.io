@@ -18,4 +18,5 @@ sleep 10; adb exec-out screencap -p > hasil/layar-tautan.png
 adb shell input keyevent HOME; sleep 2; adb shell input swipe 540 1800 540 500; sleep 3; adb exec-out screencap -p > hasil/layar-ikon.png
 adb logcat -d | grep -iE "cumie|TWA|TrustedWeb|AndroidRuntime" | tail -80 > hasil/log.txt
 cat hasil/info.txt
+if adb logcat -d | grep -q "FATAL EXCEPTION"; then adb logcat -d | grep -A30 "FATAL EXCEPTION" > hasil/crash.txt; fi
 exit 0
