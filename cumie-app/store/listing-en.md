@@ -1,6 +1,6 @@
 # Cumie — store listing text (English)
 
-**App name (max 30):** Cumie: 3D Adventure Island
+**App name (max 30):** Game Cumie
 
 **Short description (max 80):** Explore a 3D island, play 17 fun games and build your world with friends!
 
@@ -38,5 +38,5 @@ FOR PARENTS
 • Parent Mode: daily play limit and a 7-day report
 • Available in Indonesian and English
 
-**Category:** Games > Adventure (Google Play Families), target ages 6–8 and 9–12
+**Category:** Games > Adventure (Google Play Families), target ages 9–12
 **Privacy policy:** https://aryameiko.github.io/cumie-3d/privacy.html
