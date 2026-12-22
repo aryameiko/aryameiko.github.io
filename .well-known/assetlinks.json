@@ -20,7 +20,8 @@
       "namespace": "android_app",
       "package_name": "com.cumie.english",
       "sha256_cert_fingerprints": [
-        "30:63:F3:14:E7:30:9B:10:8A:4A:69:C6:DB:AE:FE:38:4F:E6:49:EE:40:EC:63:BE:E2:FA:B3:D3:15:A0:83:90"
+        "30:63:F3:14:E7:30:9B:10:8A:4A:69:C6:DB:AE:FE:38:4F:E6:49:EE:40:EC:63:BE:E2:FA:B3:D3:15:A0:83:90",
+        "8B:91:DC:76:EB:00:91:72:39:2B:0E:A5:31:54:61:13:7E:21:38:77:59:4D:E5:B0:98:1D:1F:E1:AE:97:63:BA"
       ]
     }
   }
