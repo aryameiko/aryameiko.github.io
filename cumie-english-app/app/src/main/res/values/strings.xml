@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Cumie English</string>
+    <string name="launch_url" translatable="false">https://aryameiko.github.io/cumie-english/</string>
+    <string name="sc_harian">Teka-teki Harian</string>
+    <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://aryameiko.github.io\"}}]</string>
+    <color name="brand">#2540B5</color>
+    <color name="splash_bg">#DFF4FF</color>
+    <color name="icon_bg">#BFE6FF</color>
+</resources>
