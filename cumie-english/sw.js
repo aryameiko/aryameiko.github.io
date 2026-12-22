@@ -1,8 +1,8 @@
 /* Cumie English: simpan aplikasi di HP agar cepat dibuka dan tetap jalan tanpa sinyal.
    VERSI diganti otomatis oleh build_web.py setiap kali ada isi yang berubah. */
 /* Awalan "cumie-en-" khusus aplikasi ini: situs yang sama juga memuat game dan aplikasi Cumie lain. */
-const V="cumie-en-50795aaa27";
-const SHELL=["./","index.html","config.js","shim.js","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","fonts/fredoka.woff2","fonts/nunito.woff2"];
+const V="cumie-en-471b80e2d4";
+const SHELL=["./","index.html","config.js","shim.js","firebase.js","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","fonts/fredoka.woff2","fonts/nunito.woff2"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:"reload"})))))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("cumie-en-")&&k!==V&&k!=="cumie-en-state").map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("message",e=>{if(e.data==="skip")self.skipWaiting()});

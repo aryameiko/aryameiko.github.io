@@ -1,10 +1,14 @@
-/* Isi dua baris ini dari Supabase > Project Settings > API Keys (atau tombol "Connect").
-   Pakai "Publishable key" (sb_publishable_...) atau "anon public" key. Keduanya aman dipasang di web.
-   JANGAN pakai "secret" atau "service_role" key. */
+/* Proyek Firebase milik Meiko (dipakai bersama Cumie Nav dan game Cumie 3D).
+   Nilai ini bukan rahasia. Yang menjaga data adalah aturan database (firebase-aturan.json) dan Firebase Auth. */
 window.CUMIE_CFG = {
-  url: "",   // contoh: "https://abcdefgh.supabase.co"
-  key: "",   // contoh: "sb_publishable_xxxxxxxx"
-  guest: true,  // pemain langsung masuk sebagai tamu tanpa email
-  vapid: "",    // OPSIONAL untuk notifikasi push: "Public key" VAPID (lihat README bagian Pengingat)
-  ai: false     // OPSIONAL: ubah ke true setelah fungsi server "ngobrol" dipasang (lihat README bagian Ngobrol AI)
+  firebase: {
+    apiKey: "AIzaSyDyrItkHzz8QSdig4Q818YpFY_lWRvtT5k",
+    authDomain: "aryameiko.github.io",
+    projectId: "meiko-33002",
+    messagingSenderId: "130685004974",
+    appId: "1:130685004974:web:a8eec9e5bb5fcb2a43d13f",
+    databaseURL: "https://meiko-33002-default-rtdb.asia-southeast1.firebasedatabase.app"
+  },
+  appCheckSiteKey: "6LexCjEuAAAAAJKsomsCNVRZ3X-si1wLWM3EPB19",
+  root: "cumieEnglish"   // semua data Cumie English ada di bawah cabang ini
 };

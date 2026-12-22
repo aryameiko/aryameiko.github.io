@@ -680,7 +680,7 @@ body.ax-rm *,body.ax-rm *::before,body.ax-rm *::after{animation:none!important;t
 <div id="ovl" hidden></div>
 <script src="config.js"></script>
 <script src="shim.js"></script>
-<script>
+<script type="text/plain" id="cumieApp">
 {
 const LV=[
 {n:"Elementary",c:"A1",d:"Sapaan, keluarga, sifat dasar, dan frasa penting.",col:"#ff7a8a",
@@ -3260,11 +3260,11 @@ async function syncPush(){if(!SYNC.on||!CH.db||!CH.me)return;P.sv=Date.now();try
 (function syncHook(){if(!(CH.db&&CH.me&&CH.ready))return setTimeout(syncHook,1500);if(CH.canWrite===false){SYNC.st="ro";return}
  CH.db.doc("data/users/"+CH.me+"/save").get().then(s=>{if(s.metadata&&s.metadata.fromCache)return setTimeout(syncHook,3000);SYNC.on=true;
   if(s.exists){const d=s.data();let o=null;try{o=JSON.parse(d.p)}catch(e){}
-   if(o&&(d.ts|0)>(P.sv|0)&&((o.xp|0)>=(P.xp|0))){if(adopt(o)){P.sv=d.ts;try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}stats();try{render()}catch(e){}toast("☁️ Progres dari akunmu sudah dimuat.");SYNC.st="ok";return}}}
+   if(o&&(+d.ts||0)>(+P.sv||0)&&((o.xp|0)>=(P.xp|0))){if(adopt(o)){P.sv=d.ts;try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}stats();try{render()}catch(e){}toast("☁️ Progres dari akunmu sudah dimuat.");SYNC.st="ok";return}}}
   syncPush()},()=>{SYNC.st="err"})})();
 function acctShow(){const st=SYNC.on?(SYNC.st==="err"?"⚠️ Gagal menyimpan ke akun. Akan dicoba lagi.":"☁️ Progres otomatis tersimpan di akunmu. Buka di HP lain dengan akun yang sama, progres ikut."):SYNC.st==="ro"||(CH.me&&CH.canWrite===false)?"Akunmu belum bisa menyimpan ke cloud di sini. Pakai kode cadangan di bawah untuk pindah HP.":CH.me?"Menyambungkan ke akun…":"Progres tersimpan di HP ini. Untuk pindah HP, pakai kode cadangan di bawah.";
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia("(display-mode: standalone)").matches;
- const AU=window.CUMIE_AUTH;ovl(`<div class="acct"><h2 style="margin:0 0 8px">☁️ Akun & aplikasi</h2>${AU?authHtml(AU):""}<p>${esc(AU&&!AU.signed()?"Tanpa masuk, progres hanya tersimpan di HP ini. Untuk pindah HP tanpa akun, pakai kode cadangan di bawah.":st)}</p>
+ const AU=window.CUMIE_AUTH;ovl(`<div class="acct"><h2 style="margin:0 0 8px">☁️ Akun & aplikasi</h2>${AU?authHtml(AU):""}<p>${esc(st)}</p>
  <h3>📲 Pasang di layar utama</h3>${standalone?"<p>Sudah terpasang sebagai aplikasi. 🎉</p>":INST?`<button class="yel" data-pl="inst">📲 Pasang Cumie English</button>`:`<p class="muted">${ios?"Di Safari: ketuk tombol Bagikan (kotak dengan panah ke atas), lalu pilih “Tambah ke Layar Utama”.":"Di Chrome: ketuk menu ⋮, lalu pilih “Instal aplikasi” atau “Tambahkan ke layar utama”."}</p>`}
  <h3>💾 Kode cadangan</h3><p class="muted" style="margin-top:0">Simpan progresmu sebagai file, lalu buka file itu di HP lain.</p>
  <div class="row"><button class="ghost" data-pl="bkDl">⬇️ Simpan file cadangan</button><button class="ghost" data-pl="bkCopy">📋 Salin kode</button></div>
@@ -3273,9 +3273,7 @@ function acctShow(){const st=SYNC.on?(SYNC.st==="err"?"⚠️ Gagal menyimpan ke
  <textarea id="bkIn" rows="3" placeholder="Tempel kode cadangan di sini" style="width:100%;margin-top:6px"></textarea>
  <div class="row" style="justify-content:flex-end;margin-top:8px"><button class="ghost" data-pl="nv" aria-pressed="${P.nv!==false}">🗣️ Suara asli: ${P.nv!==false?"aktif":"mati"}</button><button class="pri" data-pl="bkIn">Pulihkan</button><button class="ghost" data-cw="ovlX">Tutup</button></div></div>`)}
 function authHtml(AU){if(!AU.server())return `<p class="box">Server belum dipasang, jadi chat, ranking, dan akun belum aktif. Semua latihan tetap bisa dimainkan.</p>`;
- if(AU.signed()&&!AU.guest())return `<div class="box">✅ Masuk sebagai <b>${esc(AU.email())}</b>. Progres, ranking, dan chat ikut akunmu di semua HP.<div class="row" style="justify-content:flex-end;margin-top:6px"><button class="ghost" data-pl="auOut">Keluar</button></div></div>`;
- const g=AU.signed();
- return `<div class="box"><b>${g?"🧭 Kamu main sebagai tamu":"Masuk dengan email"}</b><p class="muted" style="margin:4px 0 8px">${g?"Chat dan ranking sudah aktif. Simpan akun dengan email supaya progres bisa dibuka di HP lain.":"Supaya progres tersimpan, bisa chat, dan ikut ranking."}</p><input type="email" id="auMail" placeholder="email@contoh.com" autocomplete="email" style="width:100%;font:inherit;padding:10px;border-radius:12px;border:2px solid #d5d9ea"><div class="row" style="margin-top:8px"><button class="pri" data-pl="auSend">📧 ${g?"Simpan akun":"Kirim tautan masuk"}</button>${g?`<button class="ghost" data-pl="auOther">Sudah punya akun? Masuk</button>`:""}</div><div id="auStep"></div></div>`}
+ return `<div class="box">✅ Masuk sebagai <b style="overflow-wrap:anywhere">${esc(AU.email())}</b><div class="row" style="justify-content:flex-end;margin-top:6px"><button class="ghost" data-pl="auWipe">Hapus data</button><button class="ghost" data-pl="auOut">Keluar</button></div></div>`}
 const bkCode=()=>"CUMIE1:"+btoa(unescape(encodeURIComponent(JSON.stringify(P))));
 function bkRead(s){s=String(s||"").trim();try{if(s.startsWith("CUMIE1:"))s=decodeURIComponent(escape(atob(s.slice(7))));return JSON.parse(s)}catch(e){return null}}
 function bkApply(o){const c=cleanImport(o);if(!c){toast("Kode cadangan tidak valid.");return}BKP=c;ovl(`<div class="acct"><h2 style="margin:0 0 8px">Pulihkan progres?</h2><p>Progres di HP ini (${P.xp|0} XP) akan diganti dengan cadangan (${c.xp|0} XP).</p><div class="row" style="justify-content:flex-end"><button class="ghost" data-pl="acct">Batal</button><button class="pri" data-pl="bkYes">Ya, pulihkan</button></div></div>`)}
@@ -3308,9 +3306,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-pl]");if(!
  if(a==="bkCopy")return copyTxt(bkCode(),"Kode cadangan disalin. Simpan baik-baik ya.");
  if(a==="bkIn"){const f=$("bkFile"),t=$("bkIn");if(f&&f.files&&f.files[0]){f.files[0].text().then(s=>bkApply(bkRead(s)));return}return bkApply(bkRead(t&&t.value))}
  if(a==="bkYes"&&BKP){adopt(BKP);BKP=null;ovlClose();stats();render();toast("✅ Progres dipulihkan!");return}
- if(a==="auSend"){const AU=window.CUMIE_AUTH,m=$("auMail"),em=(m&&m.value||"").trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){toast("Tulis email yang benar dulu ya.");return}b.disabled=true;AU.send(em).then(()=>{const st=$("auStep");if(st)st.innerHTML=`<p style="margin:8px 0 4px">📬 Cek email <b>${esc(em)}</b>, lalu ketuk tautan masuknya. Kalau emailnya berisi kode 6 angka, tulis di sini:</p><div class="row"><input id="auCode" inputmode="numeric" maxlength="10" placeholder="Kode" style="width:120px;font:inherit;padding:8px;border-radius:12px;border:2px solid #d5d9ea"><button class="ghost" data-pl="auVer" data-e="${esc(em)}">Masuk</button></div>`},e=>{b.disabled=false;toast(/rate|seconds/i.test(e&&e.message||"")?"Tunggu sebentar sebelum minta email lagi.":"Email belum terkirim. Coba lagi.")});return}
- if(a==="auOther"){const m=$("auMail"),em=(m&&m.value||"").trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){toast("Tulis email akunmu dulu ya.");return}window.CUMIE_AUTH.other(em).then(()=>{const st=$("auStep");if(st)st.innerHTML=`<p style="margin:8px 0 0">📬 Cek email <b>${esc(em)}</b> dan ketuk tautan masuknya. Progres tamu di HP ini akan diganti progres akunmu.</p>`},()=>toast("Email itu belum terdaftar, atau tunggu sebentar lalu coba lagi."));return}
- if(a==="auVer"){const c=$("auCode");window.CUMIE_AUTH.verify(b.dataset.e,(c&&c.value||"").trim()).catch(()=>toast("Kode salah atau sudah kedaluwarsa."));return}
+ if(a==="auWipe")return ovl(`<div class="acct"><h2 style="margin:0 0 8px">Hapus semua data?</h2><p>Progres, chat, kelas, dan ranking akun ini di Cumie English akan dihapus dari server dan dari HP ini. Ini tidak bisa dibatalkan.</p><p class="muted">Akun emailnya tetap ada karena sama dengan akun Cumie Nav. Simpan kode cadangan dulu kalau masih ragu.</p><div class="row" style="justify-content:flex-end"><button class="pri" data-pl="acct">Batal</button><button class="ghost" data-pl="auWipeY">Ya, hapus</button></div></div>`);
+ if(a==="auWipeY"){b.disabled=true;b.textContent="Menghapus…";SYNC.on=false;clearTimeout(SYNC.t);window.CUMIE_AUTH.wipe().catch(()=>{b.disabled=false;b.textContent="Ya, hapus";toast("Belum terhapus. Cek internet lalu coba lagi.")});return}
  if(a==="auOut"){window.CUMIE_AUTH.out();return}
  if(a==="nv"){P.nv=P.nv===false;save();b.setAttribute("aria-pressed",P.nv!==false);b.textContent="🗣️ Suara asli: "+(P.nv!==false?"aktif":"mati");say("Hello! I am Captain Cumie.");return}
  if(a==="rkw"){P.rkw=b.dataset.v==="w";save();return renderRank()}
@@ -3749,7 +3746,7 @@ function modApply(){MOD.mute=new Set();MOD.done=new Set();for(const d of MOD.doc
 async function adminOpen(){
  ovl(`<h3>🚩 Laporan masuk</h3><p class="muted">Memuat…</p>`,true);
  let rows=[];
- try{const s=await CH.db.collection("rep").get();for(const d of s.docs){const x=d.data()||{};for(const it of (Array.isArray(x.items)?x.items:[]))if(it&&typeof it.u==="string")rows.push({by:d.id,...it})}}catch(e){return ovl(`<h3>🚩 Laporan masuk</h3><p>Laporan tidak bisa dibaca. Pastikan akunmu sudah dijadikan admin di Supabase.</p><div class="row" style="justify-content:flex-end"><button class="pri" data-cw="ovlX">Tutup</button></div>`)}
+ try{const s=await CH.db.collection("rep").get();for(const d of s.docs){const x=d.data()||{};for(const it of (Array.isArray(x.items)?x.items:[]))if(it&&typeof it.u==="string")rows.push({by:d.id,...it})}}catch(e){return ovl(`<h3>🚩 Laporan masuk</h3><p>Laporan tidak bisa dibaca. Pastikan akunmu sudah dijadikan admin.</p><div class="row" style="justify-content:flex-end"><button class="pri" data-cw="ovlX">Tutup</button></div>`)}
  rows=rows.filter(r=>!MOD.done.has(r.by+":"+r.ts)).sort((a,b)=>b.ts-a.ts).slice(0,80);
  await names(rows.flatMap(r=>[r.u,r.by]));
  ovl(`<h3>🚩 Laporan masuk (${rows.length})</h3>${rows.length?rows.map(r=>`<div class="sftip" style="margin:8px 0"><b>${esc(r.nm||nm(r.u))}</b> dilaporkan oleh ${esc(nm(r.by))} · ${esc(new Date(r.ts).toLocaleString("id-ID"))}<p style="margin:4px 0"><i>${esc(String(r.why||""))}</i>${r.t?`<br>“${esc(String(r.t))}”`:""}${r.img?"<br>(berisi gambar)":""}</p><div class="row">${r.k==="msg"?`<button class="ghost" data-sf="admDel" data-u="${esc(r.u)}" data-id="${esc(r.id)}">Hapus pesan</button>`:""}<button class="ghost" data-sf="admMute" data-u="${esc(r.u)}">${MOD.mute.has(r.u)?"Batal bisukan":"Bisukan orang ini"}</button><button class="pri" data-sf="admDone" data-k="${esc(r.by+":"+r.ts)}">Selesai</button></div></div>`).join(""):`<p>Tidak ada laporan baru. 🎉</p>`}<div class="row" style="justify-content:flex-end"><button class="ghost" data-cw="ovlX">Tutup</button></div>`,true);
@@ -3788,9 +3785,9 @@ document.addEventListener("click",e=>{if(e.target.closest("a.wa"))track("wa")},t
 {const _m=clMake;clMake=function(){const had=!!P.tc;const r=_m.apply(this,arguments);if(!had&&P.tc)track("class_new");return r}}
 {const _j=clJoin;clJoin=function(c){const had=P.cl;const r=_j.apply(this,arguments);if(P.cl&&P.cl!==had)track("class_join");return r}}
 async function statOpen(){
- if(!window.CUMIE_STAT)return toast("Statistik butuh server Supabase.");
+ if(!window.CUMIE_STAT)return toast("Statistik butuh server.");
  ovl(`<h3>📊 Statistik pemakaian</h3><p class="muted">Memuat…</p>`,true);
- let rows=[];try{rows=await window.CUMIE_STAT.read()}catch(e){return ovl(`<h3>📊 Statistik pemakaian</h3><p>Statistik belum bisa dibaca. Pastikan akunmu admin dan SQL terbaru sudah dijalankan.</p><div class="row" style="justify-content:flex-end"><button class="pri" data-cw="ovlX">Tutup</button></div>`)}
+ let rows=[];try{rows=await window.CUMIE_STAT.read()}catch(e){return ovl(`<h3>📊 Statistik pemakaian</h3><p>Statistik belum bisa dibaca. Pastikan akunmu admin dan aturan database sudah dipasang.</p><div class="row" style="justify-content:flex-end"><button class="pri" data-cw="ovlX">Tutup</button></div>`)}
  const L={visit:"Pengunjung",install:"Pasang aplikasi",share:"Buka kartu bagikan",wa:"Kirim ke WhatsApp",ref_in:"Datang dari undangan",ch_in:"Datang dari tantangan",dz_in:"Datang dari Teka-teki Harian",dz_play:"Main Teka-teki Harian",dz_share:"Bagikan Teka-teki Harian",push_on:"Nyalakan pengingat",report:"Laporan",class_new:"Kelas baru",class_join:"Murid gabung kelas",tugas_new:"Tugas baru"};
  const days=[...new Set(rows.map(r=>r.day))].sort().reverse().slice(0,14),get=(d,e)=>(rows.find(r=>r.day===d&&r.ev===e)||{}).n||0;
  ovl(`<h3>📊 Statistik pemakaian</h3><p class="muted" style="margin:0 0 8px">Hanya hitungan per hari. Tidak ada nama, email, atau id pemain yang dicatat.</p>${days.length?`<div class="cltab"><table><thead><tr><th>Kegiatan</th>${days.map(d=>`<th>${esc(String(d).slice(5))}</th>`).join("")}</tr></thead><tbody>${Object.keys(L).map(e=>`<tr><td>${esc(L[e])}</td>${days.map(d=>`<td>${get(d,e)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:"<p>Belum ada data.</p>"}<div class="row" style="justify-content:flex-end"><button class="pri" data-cw="ovlX">Tutup</button></div>`,true);
@@ -3966,7 +3963,7 @@ function skSync(){
  else if(P.kj&&SK.ld&&(!c0||!c0.m.includes(CH.me))){const n=P.kj.n||"kelas";P.kj=null;save();pubSoon();toast(`Kamu sudah tidak terdaftar di ${n}.`)}
  if(P.cl&&!P.kj){for(const [t] of SK.kls){const c=klDoc(t).find(x=>x.m.includes(CH.me));if(c){P.kj={t,i:c.i,n:c.n};P.cl="";save();pubSoon();break}}}
  if(P.tc&&P.tc.c&&SK.ld&&CH.pubs.size)skMigrate();
- const c=stuCls();if(c){if(P.kj.n!==c.n){P.kj.n=c.n;save()}const an=c.an.length?c.an[c.an.length-1]:null;if(an&&(an.ts|0)>(P.skan|0)&&SK.seen!==an.ts){SK.seen=an.ts;if(!$("skBox"))setTimeout(()=>toast("📢 Ada pengumuman baru dari gurumu. Buka 👩‍🏫 Kelas."),1200)}}
+ const c=stuCls();if(c){if(P.kj.n!==c.n){P.kj.n=c.n;save()}const an=c.an.length?c.an[c.an.length-1]:null;if(an&&(+an.ts||0)>(+P.skan||0)&&SK.seen!==an.ts){SK.seen=an.ts;if(!$("skBox"))setTimeout(()=>toast("📢 Ada pengumuman baru dari gurumu. Buka 👩‍🏫 Kelas."),1200)}}
  skRedraw();kcDraw();if(tab==="rank"&&P.rkw==="kl")renderRank();
  if(typeof tab!=="undefined"&&tab==="map"){const t=document.querySelector(".tgc");if(t)t.outerHTML=tgCard()}
 }
@@ -4045,7 +4042,7 @@ clJoin=function(code){SK.view="stu";SKF=code?String(code).toUpperCase():null;clS
 /* ---------- tampilan murid ---------- */
 function skStudent(off){
  const c=stuCls(),close=`<div class="row" style="justify-content:space-between;margin-top:10px">${isTeacher()?`<button class="ghost" data-sk="view" data-v="tch">👩‍🏫 Kembali ke ruang guru</button>`:"<span></span>"}<button class="ghost" data-cw="ovlX">Tutup</button></div>`;
- if(c){const t=P.kj.t,R=myRes(c),an=c.an.slice().reverse();if(an.length&&(an[0].ts|0)>(P.skan|0)){P.skan=an[0].ts|0;save()}
+ if(c){const t=P.kj.t,R=myRes(c),an=c.an.slice().reverse();if(an.length&&(+an[0].ts||0)>(+P.skan||0)){P.skan=an[0].ts|0;save()}
   return `<h3 style="margin:0 0 4px">🏫 ${esc(c.n)}</h3><p class="muted" style="margin:0">Guru: ${esc(nm(t))}. Gurumu bisa melihat level, XP, streak, dan nilai latihanmu.</p>${off}
   <div class="sktile"><b>📢 Pengumuman</b>${an.length?an.map(x=>`<div class="skan"><p>${esc(x.t)}</p><small class="muted">${esc(new Date(x.ts||0).toLocaleString("id-ID",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))}</small></div>`).join(""):`<p class="muted" style="margin:4px 0">Belum ada pengumuman.</p>`}</div>
   ${tgCard()}
@@ -5486,6 +5483,7 @@ go(tabs.some(b=>b.dataset.t===h0)?h0:"belajar",{v:"home"});
 if(P.intro!==today()){P.intro=today();save();introShow()}else if(!DL().chest)setTimeout(chestOverlay,600);
 }
 </script>
+<script>CUMIE_START()</script>
 </body>
 </html>
 
