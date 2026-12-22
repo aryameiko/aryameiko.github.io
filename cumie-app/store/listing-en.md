@@ -2,7 +2,7 @@
 
 **App name (max 30):** Cumie: 3D Adventure Island
 
-**Short description (max 80):** Explore a 3D island, play 16 fun games and build your world with friends!
+**Short description (max 80):** Explore a 3D island, play 17 fun games and build your world with friends!
 
 **Full description:**
 
@@ -10,11 +10,11 @@ Welcome to Cumie, a 3D adventure island for kids!
 
 Choose your character (a boy, a girl, or Cumie the brave squid) and explore a big island full of portals to exciting worlds.
 
-16 GAMES IN 12 WORLDS
+17 GAMES IN 13 WORLDS
 • Cloud Course, Pearl Beach, Night Market, Island Workshop
 • Prison Escape, Ghost Town (friendly cartoon ghosts), Monster Battle on the Moon
 • Plane Race, Note Rain, Jump Tower, Crate Puzzle, Sun Stage
-• Wall Jump, Tower Builder at the Snowy Pole, and Pearl Dive Under the Sea
+• Wall Jump, Tower Builder at the Snowy Pole, Pearl Dive Under the Sea, and Snacky Dragon Snake in the Snack Garden
 
 MAKE YOUR OWN STYLE
 • Costumes, hair, hats, accessories, pets and vehicles

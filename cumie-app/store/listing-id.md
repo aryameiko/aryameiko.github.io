@@ -2,7 +2,7 @@
 
 **Nama aplikasi (maks. 30):** Cumie: Pulau Petualangan 3D
 
-**Deskripsi singkat (maks. 80):** Jelajahi pulau 3D, main 16 game seru, dan bangun duniamu bareng teman!
+**Deskripsi singkat (maks. 80):** Jelajahi pulau 3D, main 17 game seru, dan bangun duniamu bareng teman!
 
 **Deskripsi lengkap:**
 
@@ -10,11 +10,11 @@ Selamat datang di Cumie, pulau petualangan 3D untuk anak!
 
 Pilih karaktermu (anak laki-laki, anak perempuan, atau Cumie si cumi pemberani), lalu jelajahi pulau besar penuh portal menuju dunia-dunia seru.
 
-16 GAME DI 12 DUNIA
+17 GAME DI 13 DUNIA
 • Rintangan Awan, Pantai Mutiara, Pasar Malam, Bengkel Pulau
 • Kabur dari Penjara, Kota Hantu (hantu kartun yang lucu), Lawan Monster di Bulan
 • Balap Pesawat, Hujan Nada, Menara Lompat, Puzzle Peti, Panggung Matahari
-• Lompat Dinding, Bangun Menara di Kutub Salju, dan Selam Mutiara di Bawah Laut
+• Lompat Dinding, Bangun Menara di Kutub Salju, Selam Mutiara di Bawah Laut, dan Ular Naga Kenyang di Taman Jajan
 
 BUAT GAYAMU SENDIRI
 • Kostum, rambut, topi, aksesori, peliharaan, dan kendaraan
